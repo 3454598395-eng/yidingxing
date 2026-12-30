@@ -1,0 +1,29 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.weber.ydx.preview" android:versionCode="49" android:versionName="4.8">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="34"/>
+    <!-- Optional, user-initiated HTTPS model requests. Local study works offline. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+    <application android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:label="医定行" android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher" android:theme="@style/AppTheme">
+        <receiver android:name=".FocusAlarm" android:exported="false"/>
+        <provider android:name=".Photo" android:authorities="app.weber.ydx.preview.capture" android:exported="false" android:grantUriPermissions="true"/>
+        <service android:name=".CampusSession42$School" android:process=":school" android:exported="false"/>
+        <service android:name=".CampusSession42$Study" android:process=":study" android:exported="false"/>
+        <activity android:name=".CampusSession42$SchoolWindow" android:process=":school" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".CampusSession42$StudyWindow" android:process=":study" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Portal41$School" android:process=":school" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Portal41$Study" android:process=":study" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".Main" android:launchMode="singleTop" android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+        </activity>
+    </application>
+</manifest>

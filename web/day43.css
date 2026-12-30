@@ -1,0 +1,81 @@
+/* Light at five hours. The sun and sky move behind the existing layered hills. */
+[data-sky=dawn]{--from:#fae0cf;--to:#f9ad8d;--sky:#dceaf6;--light:#fff9ef;--lake:#ffdab6;--ridge:#bb7570;--disc1:#fff3b1;--disc2:#ff9563;--shine:#ffeda5}
+[data-sky=noon]{--from:#d7f4dc;--to:#83c8b8;--sky:#ceebe6;--light:#ffffef;--lake:#e5f3ce;--ridge:#44847e;--disc1:#fffae0;--disc2:#ffd86a;--shine:#fff1b6}
+[data-sky=tea]{--from:#fff0c1;--to:#edb270;--sky:#d9eaf4;--light:#fffaf3;--lake:#ffedca;--ridge:#9c706e;--disc1:#fff9dc;--disc2:#ffbb68;--shine:#fff6aa}
+[data-sky=dusk]{--from:#e8dcfb;--to:#efa69a;--sky:#b8b9e1;--light:#fcf1f4;--lake:#ffbe9d;--ridge:#77557e;--disc1:#ffe4a3;--disc2:#f47a62;--shine:#ffbb6a}
+[data-sky=night]{--from:#b9c4e5;--to:#746e9f;--sky:#19233f;--light:#3d4369;--lake:#443f6c;--ridge:#151a39;--disc1:#fff7e5;--disc2:#ffdaa2;--shine:#e5c7a561}
+html[data-tone] #opening[data-sky] .xh-daylight{
+  color:var(--ridge);
+  background:radial-gradient(ellipse 85% 53% at 50% 40%,var(--light) 2%,transparent 98%),linear-gradient(172deg,var(--sky),var(--lake) 82%)}
+html[data-tone=dark] #opening[data-sky]:not([data-sky=night]) .xh-daylight{
+  background:radial-gradient(ellipse 94% 69% at 50% 52%,color-mix(in srgb,var(--to) 23%,#26283d),transparent 96%),linear-gradient(175deg,#101526 0%,#282c44 63%,var(--ridge));
+  color:#0b1427}
+#opening .xh-daylight svg.dm-horizon{left:50%;width:min(100vw,46vh,620px);height:auto;bottom:2vh;transform:translateX(-50%)}
+#opening .xh-daylight svg:not(.dm-horizon){height:min(23vh,325px)}
+#opening .xh-lockup{transform:translateY(-4vh)}
+@media(max-height:665px) and (orientation:portrait){
+ #opening .xh-lockup{transform:translateY(-5vh)}
+ #opening .xh-daylight svg.dm-horizon{width:43vh;bottom:1.3vh}
+ #opening .xh-art{width:min(80vw,44vh)}
+}
+#opening .dm-welcome{will-change:opacity,transform}
+#opening .xh-title{margin-top:clamp(5px,1.4vh,17px);font-size:clamp(27px,4.1vh,42px);font-weight:680}
+#opening .dm-say{margin:clamp(7px,1.4vh,16px) auto 0;color:#443843;font-size:clamp(15px,2.2vh,21px);font-weight:530;line-height:1.52;letter-spacing:.04em}
+#opening .xh-hint{margin-top:6px;font-size:clamp(12px,1.65vh,15px);letter-spacing:.02em;color:#785951}
+#opening[data-sky=noon] .xh-hint{color:#40685c}
+html[data-tone] #opening[data-sky=night] :is(.xh-title,.dm-say),html[data-tone=dark] #opening .dm-say{color:#fff9f1}
+html[data-tone=dark] #opening[data-sky] .xh-hint,html[data-tone] #opening[data-sky=night] .xh-hint{color:#e1def3}
+html[data-tone] #opening.xh-screen[data-sky=night] .xh-skip{color:#fff9f0!important;background:#ffffff13!important;border-color:#ffffff26}
+.dream-home,.dream-copy{display:flex;align-items:center;min-width:0;flex:none}
+.dream-home{gap:10px}
+.dream-home .dream-copy{flex-direction:column;align-items:flex-start;gap:3px;letter-spacing:0;text-align:left}
+.dream-home .dream-copy strong{font-size:23px;line-height:1.16;color:var(--ink);font-weight:680}
+.dream-home .dream-copy small{display:block;font-size:13px;line-height:1.3;color:var(--muted);font-weight:510;white-space:nowrap}
+html[data-tone] main .xh-badge:not(.dream-home .xh-badge){background:linear-gradient(130deg,#f0e9fa,#cbbae5)!important}
+html[data-tone] body main.edition .dream-home button.xh-badge{
+  height:52px;width:52px;box-sizing:border-box;line-height:0;padding:0;
+  color:transparent;background:radial-gradient(ellipse at 40% 10%,#fff9,transparent 70%),linear-gradient(160deg,var(--from),var(--to))!important;
+  box-shadow:inset 0 1px 1px #ffffffa6,0 2px 4px #49353b0b;border:0;isolation:isolate}
+.dream-face{width:100%;height:100%;display:block;pointer-events:none}
+.dream-home+.tools42{flex:none}
+@media(max-width:365px){
+  .dream-home{gap:6px}
+  .dream-home .dream-copy strong{font-size:21px}
+  .dream-home .dream-copy small{font-size:12px}
+  html[data-tone] main .xh-badge:not(.dream-home .xh-badge){background:linear-gradient(130deg,#f0e9fa,#cbbae5)!important}
+html[data-tone] body main.edition .dream-home button.xh-badge{height:45px;width:45px}
+  html[data-tone] body main.edition .dream-home+.tools42 button.c42btn{padding-inline:7px}
+}
+@media(max-width:335px){.dream-home+.tools42 svg{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+  #opening .xh-lockup{display:grid;grid-template-columns:auto auto;justify-content:center;transform:none}
+  #opening .xh-art{width:min(60vh,43vw);grid-row:1/3}
+  #opening .dm-welcome{align-self:end}
+  #opening .xh-hint{align-self:start}
+  #opening .xh-daylight svg.dm-horizon{left:20%;bottom:1%}
+}
+@media(prefers-reduced-motion:no-preference){
+  #opening:not([data-quiet]) .dm-sun{animation:dm-rise 3.8s cubic-bezier(.19,.64,.3,1) both}
+  #opening[data-sky=dusk]:not([data-quiet]) .dm-sun{animation:dm-set 4s ease-out both}
+  #opening:not([data-quiet]) .dm-flight{animation:dm-sail 4s linear both}
+  #opening:not([data-quiet]) .dm-plane{animation:dm-glide 3.7s cubic-bezier(.25,.43,.56,.97) both}
+  #opening:not([data-quiet]) .dm-leaf{animation:dm-fall 4.2s ease-out both}
+  #opening:not([data-quiet]) .dm-leaf.second{animation-delay:-1.42s}
+  #opening:not([data-quiet]) .dm-cloud{animation:dm-drift 5s linear both}
+  #opening:not([data-quiet]) .dm-star{animation:dm-shimmer 2.5s ease-in-out infinite}
+  html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=upper]{transform-origin:170px 235px;animation:dm-nod 11.2s ease-in-out infinite}
+  html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=corner]{transform-origin:150px 103px;animation:dm-paper 11.2s ease-in-out infinite}
+  html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=eyes]{transform-origin:208px 156px;animation:dm-blink 6.8s linear infinite}
+  html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=wing]{transform-origin:247px 196px;animation:dm-wave 11.2s ease-in-out infinite}
+}
+@keyframes dm-rise{from{transform:translateY(37px)}to{transform:translateY(-4px)}}
+@keyframes dm-set{from{transform:translateY(-29px)}to{transform:translateY(22px)}}
+@keyframes dm-sail{0%{transform:translate(-53px,26px)}53%{transform:translate(0,1px)}100%{transform:translate(47px,-9px)}}
+@keyframes dm-glide{0%{transform:translate(-175px,60px) rotate(11deg);opacity:0}14%{opacity:1}45%{transform:translate(-25px,4px) rotate(-5deg)}100%{transform:translate(79px,-19px) rotate(21deg)}}
+@keyframes dm-fall{0%{transform:translate(72px,-38px) rotate(-50deg)}42%{transform:translate(-5px,-7px) rotate(10deg)}72%{transform:translate(21px,28px) rotate(83deg)}100%{transform:translate(-1px,63px) rotate(139deg)}}
+@keyframes dm-shimmer{0%,100%{opacity:.27}45%{opacity:1}}
+@keyframes dm-drift{from{transform:translateX(-18px)}to{transform:translateX(28px)}}
+@keyframes dm-nod{0%,17%,100%{transform:none}6%{transform:rotate(3deg) translateY(3px)}12%{transform:rotate(-3deg)}}
+@keyframes dm-blink{0%,24%,27%,85%,88%,100%{transform:none}25.5%,86.5%{transform:scaleY(.08)}}
+@keyframes dm-paper{0%,3%,21%,100%{transform:none}8%{transform:rotate(2deg)}15%{transform:rotate(-1.2deg)}}
+@keyframes dm-wave{0%,5%,14%,100%{transform:rotate(0)}7%,11%{transform:rotate(-17deg)}9%{transform:rotate(7deg)}}

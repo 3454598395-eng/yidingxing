@@ -1,0 +1,25 @@
+.c32-count{display:flex;align-items:baseline;gap:7px;color:var(--muted);font-size:13px}
+.c32-count>b{color:var(--ink);font-size:23px;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.c32-count b span{font-size:16px;color:var(--muted);font-weight:500;letter-spacing:0}
+.c32-count>span{margin-left:auto}
+.c32-track{display:flex;width:100%;background:var(--line);border-radius:8px;height:5px;overflow:hidden;margin:7px 0 16px}
+.c32-track i{background:var(--blue);border-radius:inherit}
+.c32-track em{background:#df9d3a}
+.c32-tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 6px}
+html[data-tone] #review32 .c32-tabs button{background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13px;color:var(--muted);font-weight:550;line-height:1.2;border:0;border-radius:18px;min-height:35px;min-width:49px;padding:6px 11px;margin:0;box-shadow:none}
+html[data-tone] #overlay #review32 .c32-tabs button b{color:inherit!important;font-weight:620;letter-spacing:-.015em}
+html[data-tone] #review32 .c32-tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+html[data-tone] #review32 .c32-tabs button[data-kind=draft]:not([aria-pressed=true]),html[data-tone] #review32 .cards .c32-draft{background:color-mix(in srgb,#ebad4a 19%,var(--card));color:#905306}
+html[data-tone=dark] #review32 .c32-tabs button[data-kind=draft]:not([aria-pressed=true]),html[data-tone=dark] #review32 .cards .c32-draft{color:#ffd081}
+html[data-tone] #review32 .cards{grid-template-columns:repeat(auto-fill,minmax(45px,1fr));gap:9px;margin:15px 2px 20px}
+html[data-tone] #review32 .cards button{font-weight:560;font-variant-numeric:tabular-nums;min-width:0;font-size:13px;min-height:44px;padding:8px 0;border-radius:14px;letter-spacing:-.03em}
+#review32 .cards button.here{outline-offset:1px}
+#review32 .batch-pages{margin:8px 0 4px}
+.c32-confirm{display:grid;gap:8px}
+.c32-confirm p{margin:0 0 9px;line-height:1.58;color:var(--muted);font-size:15px}
+html[data-tone] #overlay .c32-confirm button{margin:0;width:100%;min-height:46px}
+html[data-tone] #overlay .c32-confirm .c32-end{color:#bd4233;background:none;border:0;box-shadow:none}
+html[data-tone=dark] #overlay .c32-confirm .c32-end{color:#ff958c}
+html[data-tone] #review32 .cards .c32-blank{background:color-mix(in srgb,var(--ink) 5%,var(--card));color:var(--ink)}
+html[data-tone] #review32 .cards button[data-star]{position:relative}
+html[data-tone] #review32 .cards button[data-star]::after{content:"";position:absolute;right:7px;top:5px;background:#e19731;width:5px;height:5px;border-radius:50%}

@@ -1,0 +1,94 @@
+/* The illustration shares its light and horizon with the book jackets. */
+html.xh-present,html.xh-present body{overflow:hidden;overscroll-behavior:none}
+html[data-tone] #opening.xh-screen{
+ display:grid!important;inset:0;position:fixed;background:none!important;
+ touch-action:manipulation;-webkit-touch-callout:none;isolation:isolate
+}
+#opening.xh-screen::before{display:none!important}
+.xh-daylight{position:absolute;inset:-3%;overflow:hidden;z-index:-1;
+ background:radial-gradient(ellipse 85% 57% at 47% 38%,#fffdf8 6%,#fffafd80 68%,transparent),
+ linear-gradient(164deg,#e2e4f6,#f7ecf0 34%,#ffdfc3 76%,#ffe3c8);color:#bc7779}
+.xh-daylight svg{position:absolute;bottom:0;left:0;width:100%;height:min(29vh,340px);display:block}
+html[data-tone=dark] .xh-daylight{color:#9379bf;background:radial-gradient(ellipse at 48% 39%,#37344c,#202136 54%,#171725)}
+.xh-lockup{display:flex;align-items:center;flex-direction:column;width:100%;text-align:center;transform:translateY(-2vh)}
+.xh-art{width:min(86vw,47vh,388px);line-height:0;transform-origin:53.8% 37.5%;position:relative;will-change:transform}
+.xing-art{display:block;width:100%;height:auto;overflow:visible}
+.xh-title{font:700 clamp(26px,4.3vh,43px)/1.31 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.12em;color:#302e39;padding-left:.12em;margin-top:clamp(9px,2vh,25px)}
+.xh-hint{color:#826259;font:500 clamp(12px,1.67vh,15px)/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin-top:10px;letter-spacing:.055em}
+html[data-tone=dark] .xh-title{color:#fff7f2}html[data-tone=dark] .xh-hint{color:#d8cde7}
+html[data-tone] #opening.xh-screen .xh-skip{appearance:none;padding:9px 19px;min-height:43px;border:1px solid #ffffff83;color:#524951!important;background:#ffffff8c!important;box-shadow:0 2px 8px #64424c07;border-radius:50px;z-index:2;font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;right:calc(18px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));cursor:pointer}
+html[data-tone=dark] #opening.xh-screen .xh-skip{background:#ffffff16!important;color:#fffbf9!important;border-color:#fff3}
+.xh-wave{display:block;pointer-events:none;position:absolute;width:176px;height:176px;margin:-88px;border-radius:50%;border:2px solid #fff;box-shadow:inset 0 0 14px #fff9,inset 0 0 8px #fdc58670,0 0 5px #c6836350;animation:xh-wave 555ms cubic-bezier(.14,.6,.27,1) both}
+.xh-wave:after{content:"";position:absolute;inset:16px;border-radius:inherit;border:1.5px solid #faae714a;box-shadow:0 0 10px #fff8}
+.xh-wave.reply{border-color:#ed968c;box-shadow:inset 0 0 52px #ffc69161,0 0 13px #ffcfcb}
+@keyframes xh-wave{0%{transform:scale(.14);opacity:0}14%{opacity:.95}100%{opacity:0;transform:scale(1.45)}}
+.xh-brand{display:flex;gap:10px;align-items:center;flex:none}
+html[data-tone] main .xh-badge{display:block;position:relative;overflow:hidden;flex:none;width:49px;height:49px;border-radius:50%;background:linear-gradient(156deg,#ffe8cf,#ffd4c2 68%,#eda8a6)!important;border:1px solid #91534017;padding:0;box-shadow:0 1px 3px #4e3a4614,inset 0 1px 0 #fff9;touch-action:manipulation}
+.xh-badge img{width:100%;height:100%;object-fit:cover;object-position:48% top;display:block;pointer-events:none}
+html[data-tone] main .profile>.xh-badge{position:absolute;top:13px;right:24px;z-index:2;width:49px;height:49px;background:#ffede2f7!important;border-color:#ffffffaf}
+html[data-tone=dark] main .xh-badge{background:linear-gradient(166deg,#c3bddb,#e7bcb1)!important}
+@media(max-width:374px){.xh-brand{gap:5px}html[data-tone] main .xh-badge{width:43px;height:43px}
+ html[data-tone] main>.home-head .nameplate{font-size:23px}.home-head .nameplate small{font-size:10px}}
+@media(max-height:490px) and (orientation:landscape){.xh-lockup{transform:none;display:grid;grid-template-columns:auto auto;justify-content:center;gap:4px 10px}
+ .xh-art{width:60vh;grid-row:1/3}.xh-title{align-self:end;margin:0}.xh-hint{align-self:start}}
+@media(prefers-reduced-motion:reduce){.xh-wave{display:none}}
+
+
+/* Keep moving text below the rail from competing with its symbols. */
+html body nav.dock-bar[hidden][data-retreat]{display:block!important;pointer-events:none}
+html body nav.dock-bar::before{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;top:-20px;bottom:calc(-22px - env(safe-area-inset-bottom));background:linear-gradient(transparent,color-mix(in srgb,var(--page) 75%,transparent) 46%,var(--page) 98%);z-index:-2;pointer-events:none}
+html[data-tone] .dock-bar[data-style=stretch] .d-rail{box-shadow:0 8px 18px -8px #30233430,0 1.5px 3px #24202b15,0 0 0 .6px #30233410,inset 0 1px 1px var(--rim)}
+html[data-tone=dark] .dock-bar[data-style=stretch] .d-rail{box-shadow:0 8px 21px -4px #0007,inset 0 0 0 1px #ffffff12}
+html[data-tone] nav.dock-bar[data-style=stretch] .d-hit span{font-weight:560;font-size:14px}
+html[data-tone=dark] .xing-art [data-joint=knock]{stroke:#ffd28b!important}
+html[data-tone=dark] .xing-art [data-joint=shade]{opacity:.9}
+@media(max-width:359px){
+ html[data-tone] body main.edition>.home-head .xh-brand .nameplate{font-size:23px}
+ html[data-tone] main.edition .profile>.xh-badge{right:15px;top:auto;bottom:14px;width:43px;height:43px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) main :is(.xh-badge,.round,.v-search,.review-tools button,.v-tag,.v-chips button,.q-move .primary,.shelf-upload){transition:transform .24s cubic-bezier(.2,.81,.23,1),filter .16s}
+ html:not([data-still=true]) main :is(.xh-badge,.round,.v-search,.review-tools button,.v-tag,.v-chips button,.q-move .primary,.shelf-upload):active{transform:scale(.963);filter:brightness(.97);transition-duration:65ms}
+}
+
+/* The same focus, close and pressed states in sheets and main routes. */
+html[data-tone] #overlay .switch input[type=checkbox]:checked{background:#29ae66!important}
+html[data-tone=dark] #overlay .switch input[type=checkbox]:checked{background:#31ba6b!important}
+html[data-tone] #overlay .switch input[type=checkbox]:not(:checked){background:color-mix(in srgb,var(--ink) 17%,var(--card))!important}
+html[data-tone] #overlay :is(input,textarea,select):not([type=checkbox],[type=radio]):focus,
+html[data-tone] main.edition :is(textarea,input[type=search],input[type=text],input[type=password]):focus{outline:2px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+html[data-tone] .edition .q-head button.active[onclick="toggleStar()"]{color:#c7681b!important;background:#fff0d6!important}
+html[data-tone=dark] .edition .q-head button.active[onclick="toggleStar()"]{color:#ffd084!important;background:#4c331d!important}
+html[data-tone=dark][data-accent=varied] body main.edition .d-action:nth-child(3n+2)>svg:first-child{color:#59d3bd}
+html[data-tone=dark][data-accent=varied] body main.edition .d-action:nth-child(3n)>svg:first-child{color:#c29af8}
+html[data-tone=dark][data-accent=varied] body main.edition .d-action:nth-child(3n+1)>svg:first-child{color:#ffb36b}
+html[data-tone=dark][data-accent=varied] body main.edition .review-tools+.v-chips button:nth-child(2){color:#71d8cb!important}
+html[data-tone=dark][data-accent=varied] body main.edition .review-tools+.v-chips button:nth-child(3){color:#ccaff9!important}
+html[data-tone=dark] .edition .xh-badge{box-shadow:0 0 0 1.5px #ffffff38}
+html[data-tone] main.edition :is(.v-list,.document-list,.forecast,.ai-entry,.d-actions,.library-line,.today-plan){background-clip:padding-box}
+html[data-tone] body main.edition :is(.s-tabs,.chips,.v-chips){scroll-padding-inline:12px}
+html[data-tone] :is(main,#overlay) :is(button,a):focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) #overlay .switch input:before{transition:transform .245s cubic-bezier(.19,.85,.2,1)}
+ html:not([data-still=true]) :is(main,#overlay) :is(.switch input,.v-check input,.v-field select,input[type=text],textarea){transition:background-color .22s,outline-color .19s}
+ html:not([data-still=true]) #overlay .switch input:active:before{width:26px}
+ html:not([data-still=true]) #overlay .switch input:checked:active:before{transform:translateX(16px)}
+ html:not([data-still=true]) .q-head [onclick="toggleStar()"]{transition:background-color .2s,transform .2s}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-tone] :is(button,input,textarea,select,a,.xh-badge,.v-tag),html[data-tone] .switch input:before{transition:none!important}
+}
+
+html[data-tone] nav.dock-bar[data-style=stretch] .d-rail{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-tone=dark] nav.dock-bar[data-style=stretch] .d-rail{background:#2a292d}
+html[data-tone=paper] nav.dock-bar[data-style=stretch] .d-rail{background:#fffdf7}
+#overlay .v-check.xh-setting{align-items:center;gap:9px}
+#overlay .xh-setting small{display:block;font-size:12px;font-weight:400;line-height:1.55}
+
+/* The hinge is at (264,168) on the 340 by 360 opening stage. */
+.xh-projection35{position:absolute;inset:0;perspective:calc(min(86vw,47vh,388px)*4.13);perspective-origin:77.64706% 46.66667%;transform-origin:48.5294% 64.1667%;pointer-events:none}
+.xh-leaf35{position:absolute;top:9.44444%;left:19.41176%;width:58.23530%;height:74.44444%;transform-origin:100% 50%;transform-style:preserve-3d;will-change:transform}
+.xh-face35,.xh-tail35{position:absolute;inset:0;display:block;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.xh-tail35{transform:translateZ(-6px) rotateY(180deg);background:#ae9dc5;border:1px solid #88749d}
+.xh-rim35{position:absolute;left:0;top:0;width:6px;height:100%;background:#9280a8;transform-origin:0 50%;transform:rotateY(90deg)}
+@media(max-height:490px) and (orientation:landscape){.xh-projection35{perspective:247.8vh}}

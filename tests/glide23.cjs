@@ -1,0 +1,86 @@
+'use strict';
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+(async()=>{
+ const out=path.resolve('build/glide23');fs.mkdirSync(out,{recursive:true});
+ const br=await chromium.launch({channel:'chrome'});
+ try{
+  const p=await br.newPage({viewport:{width:390,height:805},hasTouch:true,isMobile:true,locale:'zh-CN',reducedMotion:'no-preference'});
+  p.setDefaultTimeout(5300);
+  const c=await p.context().newCDPSession(p),errors=[];
+  p.on('pageerror',x=>{errors.push(x.message);console.error(x)});
+  await p.route(/^https?:/,r=>{errors.push('network');r.abort()});
+  const e=x=>p.evaluate(x),ok=async x=>assert(await e(x),x),wait=x=>p.waitForTimeout(x);
+  const t=(type,x,y)=>c.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints:['Cancel','End'].includes(type)?[]:[{x,y,id:2}]});
+  const tap=name=>p.getByRole('button',{name,exact:true}).first().tap();
+  const snap=name=>p.screenshot({path:path.join(out,name+'.png'),scale:'css'});
+  const clean=async()=>{await wait(448);await ok('!document.querySelector(".departing:not([hidden]),.scrub-info,.panning")')};
+  await p.goto(pathToFileURL(path.resolve('index.html')).href);
+  await p.waitForFunction('!!db');
+  await e("Opening.close();demo();render('首页')");
+  await clean();
+  await t('Start',315,208);await t('Move',157,210);await wait(170);
+  await ok("page==='首页'&&document.querySelector('[data-preview=page]:not([hidden])')?.inert&&document.querySelector('main').getBoundingClientRect().x<-140");
+  await snap('drag-home');await t('Move',300,208);await t('End');await clean();await ok("page==='首页'");
+  await t('Start',302,208);await t('Move',120,209);await t('End');await clean();
+  // The first swipe now goes to 教务. Keep 题库 in the fourth slot.
+  await ok("page==='教务'&&document.querySelector('nav [aria-current]').ariaLabel==='教务'");
+  await ok("[...document.querySelectorAll('nav.dock-bar .d-hit')].slice(0,4).map(el=>el.ariaLabel).join('/')==='刷题/教务/学习通/题库'");
+  await t('Start',212,51);await t('Move',102,52);await t('Move',326,52);await wait(85);await t('End');await clean();
+  await ok("page==='首页'");console.log('PASS home drag preview, reverse, cancel, commit, synchronized dock');
+  await e("render('我的')");await clean();await e("scrollTo(0,420)");await wait(100);
+  const scroll=await e('scrollY');assert(scroll>90);
+  await e("render('复习')");await clean();await e("render('我的')");await clean();assert.equal(await e('scrollY'),scroll);
+  console.log('PASS saved tab position',scroll);
+  await e("render('首页');start()");await clean();
+  const y=await e("document.querySelector('.opt').getBoundingClientRect().top+18");
+  await t('Start',320,y);await t('Move',134,y);await wait(85);await snap('drag-question');
+  await ok('idx===0&&document.querySelector("[data-preview=question]:not([hidden])")?.inert&&document.querySelector(".q-reader").style.transform');
+  await t('Cancel');await clean();await ok("idx===0&&!session.res[0].v&&!state.log.length");
+  await t('Start',320,y);await t('Move',120,y+2);await t('End');await clean();
+  await ok("idx===1&&!session.res[1].v&&!session.res[0].v&&!state.log.length");
+  await p.locator('.opt').first().tap();await wait(80);
+  await ok("session.res[1].v&&document.querySelector('.answer-indicator')?.textContent==='A'");
+  console.log('PASS question preview, pointer cancel, zero accidental selection and next tap');
+  await tap('收藏');
+  const h=await e("document.querySelector('.journey').getBoundingClientRect().top+10");
+  await t('Start',96,h);await t('Move',345,h);await wait(150);
+  await ok("idx===1&&document.querySelector('.scrub-info b').textContent==='第 6 题'");await snap('seek');
+  await t('Move',345,h+91);await wait(60);await t('End');await clean();await ok('idx===1');
+  await t('Start',96,h);await t('Move',345,h);await t('End');await clean();
+  await ok("idx===5&&!session.res[5].v");
+  await p.locator('.q-counter').tap();await wait(405);await snap('quick-jump');
+  await tap('回到第 2 题');await clean();await ok("idx===1&&session.res[1].v==='A'");
+  await p.locator('.q-counter').tap();await p.getByLabel('直接跳到题号').fill('5');await tap('跳转');await clean();await ok('idx===4');
+  await p.locator('.q-counter').tap();await tap('只看收藏 · 1');await p.locator('#overlay .cards button').first().tap();await clean();await ok("idx===1&&session.res[1].v==='A'");
+  await p.locator('.q-counter').tap();await tap('下一道未答');await clean();await ok('idx===2');
+  await p.locator('.journey').press('Home');await clean();await ok('idx===0');
+  console.log('PASS drag to seek and cancel, preserved choice, jump back, number, favorites, next unanswered, Home');
+  await e(`(()=>{
+    const text="这是一段共用病例材料。请结合记录完成下面两道资料整理题。".repeat(18);
+    for(let i=0;i<2;i++)Object.assign(session.rows[i],{material:text,stem:text+'阅读记录后，请回答第'+(i+1)+'个问题。'});
+    quiz()
+  })()`);
+  await clean();await e("document.querySelector('.v-source').scrollTop=127");await wait(155);
+  const top=await e("document.querySelector('.v-source').scrollTop");
+  const y2=await e("document.querySelector('.opt').getBoundingClientRect().top+14");
+  await t('Start',316,y2);await t('Move',145,y2+1);await wait(130);await snap('shared');
+  await ok("!!document.querySelector('.q-reader').style.transform&&!document.querySelector('.v-split').style.transform");
+  await t('End');await clean();await ok('idx===1');
+  assert(Math.abs(await e("document.querySelector('.v-source').scrollTop")-top)<2);
+  const separator=p.locator('[role=separator]');
+  await separator.press('ArrowDown');await ok('!!state.pane');await tap('更多操作');await tap('恢复自动分区比例');
+  await clean();await ok("!state.pane&&idx===1&&session.res[1].v==='A'");
+  await tap('提交答案');await clean();await snap('after-grade');
+  await ok("session.res[1].done&&document.querySelector('.verdict')&&state.log.length===1");
+  await tap('看选项');await wait(685);await ok('document.querySelector(".q-reader").scrollTop<2');
+  await tap('看解析');await wait(675);await ok('document.querySelector(".q-reader").scrollTop>16');
+  console.log('PASS shared case anchor and answer review without regrading');
+  await p.emulateMedia({reducedMotion:'reduce'});await wait(175);
+  await e("render('首页')");await t('Start',303,210);await t('Move',180,210);await t('End');await wait(130);
+  await ok("page==='教务'&&!document.getAnimations().length&&!document.querySelector('.departing:not([hidden])')");
+  await e('state.reading={...state.reading,pageSwipe:false}');await t('Start',303,51);await t('Move',136,51);await t('End');
+  await ok("page==='教务'");console.log('PASS auto split restore and separate tab swipe preference');
+  assert.deepEqual(errors,[]);console.log('PASS reduced motion, no network requests, no JS errors');
+ }finally{await br.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

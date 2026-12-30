@@ -1,0 +1,45 @@
+{
+  "name": "yidingxing",
+  "version": "4.8.0",
+  "private": true,
+  "license": "MIT",
+  "description": "医定行 · 本地优先的刷题、阅读与复习工具",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/3454598395-eng/yidingxing.git"
+  },
+  "homepage": "https://github.com/3454598395-eng/yidingxing#readme",
+  "bugs": {
+    "url": "https://github.com/3454598395-eng/yidingxing/issues"
+  },
+  "scripts": {
+    "build": "python3 build.py",
+    "test:logic": "node tests/import.cjs --logic-only && node tests/logic04.cjs && node tests/migration04.cjs && node tests/services04.cjs && node tests/load10.cjs",
+    "test:ui": "python3 build.py && node tests/continuity24.cjs && node tests/glide23.cjs && node tests/tones23.cjs && node tests/film23.cjs --check",
+    "test:motion": "python3 build.py && node tests/motion22.cjs",
+    "test:2": "node tests/v20.cjs && node tests/case-acceptance.cjs && node tests/v21.cjs",
+    "test": "python3 build.py && npm run test:logic && node tests/browser.cjs && node tests/ai.cjs && node tests/backup.cjs && node tests/import.cjs && node tests/documents.cjs --built && npm run test:2",
+    "test:3": "node tests/practice30.cjs && node tests/reading-flow30.cjs && node tests/routes30.cjs && node tests/backup30.cjs && node tests/ai30.cjs && node tests/library30.cjs && node tests/command30.cjs && node tests/workshop30.cjs",
+    "test:3.1": "node tests/sessions31.cjs && node tests/review31.cjs && node tests/load31.cjs",
+    "test:3.2": "node tests/storage32.cjs && node tests/cards32.cjs && node tests/source32.cjs",
+    "test:3.3": "node tests/scan33.cjs && node tests/link33.cjs && node tests/nav33.cjs",
+    "test:3.3.1": "node tests/scroll331.cjs && node tests/mixed331.cjs",
+    "test:3.4": "node tests/modes34.cjs && node tests/round34.cjs && node tests/keyboard34.cjs",
+    "test:3.5": "python3 build.py && node tests/grove-model.cjs && node tests/grove35.cjs && node tests/real35.cjs && node tests/door35.cjs && node tests/prefs24.cjs",
+    "test:3.6": "npm run test:3.5 && node tests/grove-checkpoint.cjs && node tests/grove36.cjs && node tests/backup30.cjs && node tests/modes34.cjs",
+    "test:4": "python3 build.py && node tests/learning40.cjs && node tests/learn40.cjs && node tests/walk40.cjs && node tests/studio40.cjs && node tests/vault40.cjs && node tests/film40.cjs && node tests/print40.cjs && node tests/reader40.cjs && node tests/legacy40.cjs && node tests/continuous40.cjs",
+    "test:journey": "node tests/journey30.cjs",
+    "test:4.1": "python3 build.py && node tests/dock41.cjs && node tests/scroll331.cjs && node tests/integration41.cjs && node tests/ocr41.cjs",
+    "test:4.2": "npm run test:4.1 && node tests/services42.cjs && node tests/auto42.cjs && node tests/dashboard42.cjs",
+    "test:4.3": "python3 build.py && node tests/calendar43.cjs && node tests/terms43.cjs && node tests/services42.cjs && node tests/auto42.cjs && node tests/dashboard42.cjs && node tests/dock41.cjs && node tests/greetings43.cjs && node tests/character24.cjs && node tests/door35.cjs && node tests/motion43.cjs && node tests/storage43.cjs",
+    "test:4.3.1": "python3 build.py && node tests/exam431.cjs && node tests/campus431.cjs",
+    "test:4.4": "python3 build.py && node tests/forest44.cjs && node tests/growth44.cjs && node tests/renew44.cjs && node tests/scene44.cjs && node tests/greetings43.cjs && node tests/dock41.cjs && node tests/terms43.cjs && node tests/exam431.cjs && node tests/campus431.cjs && node tests/walk44.cjs",
+    "test:4.7": "npm run test:4.6 && node tests/time47.cjs && node tests/campus47.cjs && node tests/campus-motion47.cjs && node tests/divider47.cjs && node tests/copy47.cjs",
+    "test:4.8": "npm run test:4.7 && node tests/assistant48.cjs && node tests/library30.cjs && node tests/grove35.cjs && node tests/grove36.cjs && node tests/ink48.cjs && node tests/reader48.cjs && node tests/link33.cjs",
+    "test:4.6": "npm run test:4.5 && node tests/resume46.cjs && node tests/place46.cjs && node tests/transfer46.cjs && node tests/detour46.cjs && node tests/access46.cjs",
+    "test:4.5": "npm run test:4.4 && node tests/crowns45.cjs && node tests/trace45.cjs && node tests/round45.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

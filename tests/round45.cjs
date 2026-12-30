@@ -1,0 +1,82 @@
+'use strict';
+const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+const {pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
+const dest=process.env.OUT||'build/round45';
+fs.mkdirSync(dest,{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+  for(const [w,h,motion] of [[390,844,'no-preference'],[320,622,'reduce'],[1024,762,'reduce']]){
+   const p=await browser.newPage({viewport:{width:w,height:h},hasTouch:true,isMobile:w<700,serviceWorkers:'block',reducedMotion:motion,locale:'zh-CN',colorScheme:w===1024?'dark':'light'});
+   p.setDefaultTimeout(5200);
+   const errors=[];
+   p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
+   await p.route(/^https?:/,r=>{errors.push('unexpected external request');return r.abort()});
+   const ev=x=>p.evaluate(x),el=s=>p.locator(s).first(),wait=ms=>p.waitForTimeout(ms);
+   const tap=async s=>{await el(s).tap();await wait(motion==='reduce'?90:375)};
+   const snap=async name=>{
+     await wait(300);await p.screenshot({path:path.join(dest,w+'-'+name+'.png')});
+     assert.deepEqual(await ev(`[...document.querySelectorAll("html,main,#forest44,.f44-sheet,.f44-range,.f44-row,.tools45,.head45,.history45,.f44-rows")].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>[e.className,e.clientWidth,e.scrollWidth])`),[],name);
+   };
+   const count=()=>ev("$('forest44').view44.s.counts");
+   await p.clock.setFixedTime(new Date('2026-12-30T11:25:00+08:00'));
+   const boot=async()=>{await p.waitForFunction("db&&document.querySelector('.forests44')");await ev("Opening.close()")};
+   await p.goto(pathToFileURL(path.resolve(process.env.APP||'index.html')).href);await boot();
+   await ev(`(()=>{
+     demo();Display41.choose('${w===1024?'dark':'light'}');b.name='基础练习';
+     const other={name:b.name,id:'other',rows:Array.from({length:32},(_,i)=>({...Q[0],id:'drill'+i,n:String(20+i),stem:'课程练习 '+(i+20)+' · '+(i===13?'临床案例 '.repeat(42):'')+Q[0].stem,star:i===1,mastered:i===2,r:{needs:i!==2,wrong:1,due:Date.now()}}))};
+     state.banks.push(other);
+     state.log=other.rows.map((q,i)=>({id:q.id,ok:false,at:Date.now()-2000-i,day:C.day(),elapsed:22500}));
+     state.log.push({id:Q[0].id,day:C.day(),ok:false,elapsed:90000,at:Date.now()-1000});
+     Q[1].star=true;
+     start('试练',0,[Q[0]]);pick('A');Practice2.pause();session.res[0].elapsed=45250;submit();finish();
+   })()`);
+   await ev("document.querySelector('#resultPages details').open=true");
+   await tap('.f44-result');assert.deepEqual(await count(),[1,0,0,0]);assert.equal(await ev("$('forest44').view44.s.elapsed"),45250);
+   await snap('round');
+   await tap('.periods48 button:has-text("累计")');assert.deepEqual(await count(),[1,33,1,2]);
+   await el('.f44-scope').selectOption('1');
+   await tap('.f44-ledger button:nth-child(2)');await tap('.pending45');
+   assert.match(await el('#f44-head').innerText(),/31 题/);
+   const search=el('.tools45 input');
+   await search.fill('"><b>');assert.equal(await p.locator('.f44-row').count(),0);
+   await search.fill('临床 案例');assert.equal(await p.locator('.f44-row').count(),1);
+   await tap('.f44-row button');await snap('long');
+   await tap('.f44-go button');
+   assert(await ev("state.i===1&&session.rows[0].id==='drill13'"));
+   await ev("pick('A');submit();finish()");
+   await tap('main header button');
+   assert(await ev("page==='结果'&&state.i===0&&session.mode==='试练'&&$('forest44').view44.f===1&&$('forest44').view44.s.bankSlot===1&&$('forest44').view44.pending"));
+   assert.equal(await search.inputValue(),'临床 案例');
+   assert.match(await el('.f44-row.selected').innerText(),/已订正/);
+   assert.match(await el('.history45').getAttribute('aria-label'),/答错，答对/);
+   await snap('restored');
+   await search.fill('');await tap('.f44-rows button[aria-label="下一页题目"]');assert.equal(await ev("$('forest44').view44.list"),1);
+   await tap('.f44-row button');assert(await ev("appBack()&&!document.querySelector('.selected.f44-row')"));
+   await tap('.batch45');assert(await ev("session.rows.length===10&&new Set(session.rows.map(r=>r.id)).size===10&&session.rows.every(r=>!r.mastered)"));
+   await ev("pick('A');submit();jump(1);pick('B');appBack()");
+   assert(await ev("state.i===0&&!!$('forest44')&&state.banks[1].draft30.res[1].v==='B'"));
+   await tap('.f44-sheet header button');
+   assert(await ev("page==='结果'&&document.querySelector('#resultPages details').open&&session.res[0].ok&&state.log.length===36"));
+   await tap('.f44-result');assert.deepEqual(await count(),[1,0,0,0]);
+   await ev("dismiss();render('首页');start('临时练习',0,[Q[0]]);pick('B');render('首页')");
+   await tap('.f44-home');await tap('.f44-ledger button');await tap('.f44-row button');await tap('.f44-go button');
+   await ev("pick('A');appBack()");
+   assert(await ev("page==='首页'&&!!$('forest44')&&Practice30.current().mode==='临时练习'&&b.paused31[0].res[0].v==='A'"));
+   await p.reload();await boot();
+   assert(await ev("state.i===0&&Practice30.current().res[0].v==='B'&&b.paused31[0].res[0].v==='A'&&state.banks[1].draft30.res[1].v==='B'&&state.log.length===36"));
+   console.log('PASS',w,'round-only grades/time/stars, same-name banks, safe search, 5-attempt history, 10q cap, paging, deep return, two pending drafts and reload');
+   await ev("Modes34.setup(true);$('play34').requestSubmit();pick('B');finish();Modes34.reviewPage(0,'missed',true)");
+   assert(await ev("session.res[0].ok===false&&state.papers40.length===1"));
+   await tap('.f44-result');assert.deepEqual(await count(),[0,1,0,0]);
+   await tap('.f44-ledger button:nth-child(2)');await require('./tree48.cjs')(p,1);await tap('.f44-go button');
+   await ev("pick('A');submit();finish();appBack()");
+   assert(await ev("!!$('forest44')&&page==='结果'&&$('paper34').dataset.filter==='missed'&&$('paper34').querySelector('details').open&&state.papers40.length===1"));
+   await tap('.f44-group button');assert.deepEqual(await count(),[0,1,0,0]);
+   await tap('.periods48 button:has-text("累计")');assert(await ev("$('forest44').view44.s.counts[0]>0"));
+   await ev("dismiss();render('首页')");await snap('home');
+   assert.deepEqual(errors,[]);console.log('PASS',w,'paper, omitted excluded, return keeps answer review and does not capture paper twice');
+   await p.close();
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

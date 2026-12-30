@@ -1,0 +1,229 @@
+/* Two parallel entries stay together when the home modules move. */
+html[data-tone] body main.edition .forests44{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;
+ margin:15px 0;width:100%;min-width:0;grid-column:1/-1;container-type:inline-size;
+}
+html[data-tone] body main.edition .forests44 button:is(.g-home,.f44-home){
+ min-height:96px;width:100%;display:flex;gap:0;align-items:center;position:relative;isolation:isolate;
+ background:linear-gradient(118deg,#b9ded9,#eef7f4 64%,#f5fbfa)!important;
+ color:#163d35!important;overflow:hidden;border:0;padding:15px 8px 15px 42%;
+ text-align:left;border-radius:21px;box-shadow:inset 0 1px #ffffff4a,0 1px 2px #11171808;margin:0;
+}
+html[data-tone] body main.edition .forests44 button.f44-home{
+ color:#543d2a!important;background:linear-gradient(118deg,#f5ccac,#fff3df 68%,#fff8ef)!important
+}
+html[data-tone=dark] body main.edition .forests44 button.g-home{background:linear-gradient(120deg,#304d4b,#203633 72%)!important;color:#e0ffef!important}
+html[data-tone=dark] body main.edition .forests44 button.f44-home{background:linear-gradient(120deg,#55403a,#3b302b 70%)!important;color:#ffebd6!important}
+html[data-tone] body main.edition .forests44 :is(.g-home-icon,.f44-garden){position:absolute;inset:0 auto 0 0;width:42%;height:100%;display:flex;align-items:center}
+html[data-tone] body main.edition .forests44 .g-home-icon img,.forests44 .f44-garden img:last-child{
+ width:125%;max-width:none;height:88px;position:absolute;left:-16%;transform:none;object-fit:contain
+}
+.forests44 .f44-garden img:first-child{position:absolute;left:-17%;bottom:8%;height:69%;width:75%;object-fit:contain}
+html[data-tone] body main.edition .forests44 :is(.g-home,.f44-home) b{font-size:1rem;font-weight:650;display:block;line-height:1.38;letter-spacing:-.01em}
+html[data-tone] body main.edition .forests44 button small{color:inherit!important;display:block;font-size:.8125rem;line-height:1.45;margin:4px 0 0;opacity:.85}
+html[data-tone] body main.edition .forests44 .g-home-end,.forests44 .f44-home>svg{display:none}
+html[data-g35-active] body main.edition .forests44 .g-home small{display:none}
+html[data-g35-active] body main.edition .forests44 button.g-home{flex-direction:column;align-items:flex-start;justify-content:center}
+html[data-g35-active] body main.edition .forests44 button.g-home .g-home-end{display:block;margin:4px 0 0;font-size:.875rem;color:inherit;white-space:normal}
+html[data-g35-active] .forests44 .g-home-end svg{display:none}
+@container (width < 325px){
+ html[data-tone] body main.edition .forests44 button:is(.g-home,.f44-home){padding-inline:36% 3px}
+ html[data-tone] body main.edition .forests44 button b{font-size:.9375rem}
+ html[data-tone] body main.edition .forests44 :is(.g-home-icon,.f44-garden){width:35%}
+}
+@container (width > 465px){
+ html[data-tone] body main.edition .forests44 button:is(.g-home,.f44-home){padding-inline:40% 18px;justify-content:space-between}
+ html[data-tone] body main.edition .forests44 button.f44-home>svg,html:not([data-g35-active]) body main.edition .forests44 .g-home-end{display:inline-flex;align-items:center;color:inherit}
+}
+html[data-tone] body main button.f44-result{
+ margin:15px 0;display:flex;gap:12px;text-align:left;align-items:center;background:var(--card)!important;
+ border-radius:21px;padding:8px 17px 8px 9px;width:100%;color:var(--ink)!important
+}
+.f44-result .f44-friend{width:54px;height:54px;display:block}
+.f44-result>svg{margin-left:auto}
+.f44-result b,.f44-result small{display:block}
+.f44-result small{margin-top:3px;color:var(--muted);font-weight:450}
+html[data-tone] body #overlay>section.f44-sheet{
+ --leaf:#19614f;--fern:#216750;--wash:#e5f1eb;
+ background:var(--card)!important;width:min(100%,560px);padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+ max-height:94dvh;scroll-padding-top:64px;scroll-padding-bottom:16px;
+}
+html[data-tone=dark] body #overlay>section.f44-sheet{--leaf:#a2debc;--wash:#243c35}
+#overlay .f44-sheet>header{position:sticky;top:-16px;background:var(--card);z-index:5;padding:10px 0 9px;margin:-6px 0 2px}
+#forest44{font-size:1rem;line-height:1.5;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left}
+#forest44 :is(button,summary){min-height:44px;min-width:44px;touch-action:manipulation}
+#forest44 button:not(.primary){
+ background:transparent!important;border:none;box-shadow:none;border-radius:12px;margin:0;
+ font-size:inherit;font-weight:500;color:var(--ink)!important;line-height:1.5;padding:0
+}
+#forest44 .f44-range{display:flex;margin:0 0 13px;background:var(--page);border-radius:16px;padding:3px}
+#forest44 .f44-range button{flex:1;font-size:.9375rem;color:var(--muted)!important}
+#forest44 .f44-range button[aria-pressed=true]{background:var(--card)!important;color:var(--leaf)!important;font-weight:660;box-shadow:0 1px 5px #152e2716}
+#forest44 .f44-caption,#forest44 .f44-pages{text-align:center;color:var(--muted);font-size:.875rem;margin:12px 0 9px}
+#forest44 .f44-caption small{display:block}
+#forest44 .f44-pages{display:flex;align-items:center;justify-content:center;margin:5px 0 -6px;gap:9px}
+#forest44 .f44-pages button{display:grid;place-items:center;color:var(--leaf)!important}
+#forest44 .f44-pages button:disabled{opacity:.35}
+#forest44 :is(.f44-row,.f44-ledger)>button{display:flex;width:100%;align-items:center;gap:9px;text-align:left;padding:9px 2px}
+#forest44 :is(.f44-row,.f44-ledger)>button img{object-fit:contain;flex:none;width:49px;height:49px}
+#forest44 :is(.f44-row,.f44-ledger)>button span{flex:1;min-width:0}
+#forest44 :is(.f44-row,.f44-ledger)>button svg{color:var(--muted);flex:none}
+#forest44 :is(.f44-row,.f44-ledger)>button strong{font-size:.94rem;color:var(--leaf);font-weight:600}
+#forest44 .f44-row.selected{background:var(--wash);border-radius:15px;padding:6px 8px}
+#forest44 .f44-row.selected>button>svg{transform:rotate(90deg)}
+#forest44 .f44-row:not(.selected) b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#forest44 .f44-row b{display:block;overflow-wrap:anywhere;font-weight:550;margin-block:3px}
+#forest44 .f44-row,#forest44 .f44-ledger>button{position:relative}
+#forest44 .f44-row+.f44-row:not(.selected):after,#forest44 .f44-ledger>button+button:after{content:"";position:absolute;inset:0 0 auto 60px;border-top:1px solid var(--line)}
+#forest44 :is(.f44-ledger,.f44-row) small{font-size:.8125rem;display:block;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;font-weight:440}
+#forest44 .f44-go{padding:0 5px 7px 5px}
+html[data-tone] body #overlay #forest44 .primary{width:100%;background:var(--fern)!important;color:white}
+#forest44 .f44-rules{border-radius:16px;margin-top:10px;padding:4px 14px;background:var(--page);color:var(--ink);line-height:1.65;font-size:.9375rem}
+#forest44 .f44-rules summary{padding:10px 0;font-weight:570}
+#forest44 .f44-rules p,#forest44 .f44-rows p{font-size:.875rem;color:var(--muted);margin:6px 0 12px}
+#forest44 .f44-rows h3{font-size:1rem;font-weight:630;margin:16px 0 7px}
+@media(min-width:900px){
+ html[data-tone] body #overlay>section.f44-sheet{width:min(94vw,920px);padding-inline:24px}
+ #forest44 .f44-columns{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+ #forest44 .f44-picture{position:sticky;top:57px}
+ #forest44 .f44-scene{height:286px}
+}
+@media(max-width:360px){
+ #forest44 .f44-meadow{width:97%}
+ #forest44 :is(.f44-row,.f44-ledger)>button img{width:39px;height:39px}
+ #forest44 .f44-range button{font-size:.875rem}
+ #forest44 :is(.f44-row,.f44-ledger)>button{gap:5px}
+}
+html[data-tone] body #overlay .f44-sheet>header:has(.f44-scope){gap:6px;flex-wrap:nowrap}
+html[data-tone] body #overlay .f44-sheet .f44-scope{
+ min-height:44px;max-width:48%;width:auto;min-width:0;flex:0 1 auto;
+ font-size:.875rem;font-weight:550;line-height:1.3;margin:0 0 0 auto;padding:0 5px;
+ border:0;box-shadow:none;border-radius:12px;background:transparent;color:var(--leaf);
+ text-overflow:ellipsis;overflow:hidden;white-space:nowrap;appearance:auto;-webkit-appearance:menulist
+}
+html[data-tone] body #overlay .f44-sheet .f44-scope+.round{margin-left:0}
+#forest44 .f44-go p{margin:0 5px 10px;line-height:1.45;overflow-wrap:anywhere}
+#forest44 .f44-row small,#forest44 .f44-ledger small{overflow-wrap:anywhere}
+#forest44 .f44-scene{clip-path:inset(0 round 23px)}
+
+/* The sheet stays at the same height across filters. Keep the handle clear
+   of the status bar, long stems below the title and the focused row in view. */
+html[data-tone] body #overlay>section.f44-sheet{
+ height:min(94dvh,850px);max-height:calc(100dvh - env(safe-area-inset-top) - 9px);
+ overscroll-behavior:contain;scrollbar-gutter:stable;scroll-padding-block:77px calc(20px + env(safe-area-inset-bottom));
+}
+#overlay .f44-sheet>header{isolation:isolate;margin-top:-15px;padding:16px 0 9px}
+#overlay .f44-sheet>header:before{content:"";position:absolute;inset:-1px -3px 0;z-index:-1;background:var(--card)}
+#forest44 .f44-row{overflow-anchor:none}
+#forest44 .f44-row.selected b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#forest44 .f44-row.selected{padding:4px 8px}
+#forest44 .f44-row.selected>button{padding-inline:0}
+#forest44 .f44-row.selected>button>svg{color:var(--leaf)}
+#forest44 .f44-row .f44-go button.primary{margin:0}
+#forest44 .f44-caption{font-size:.86rem}
+#forest44 .f44-caption small{font-size:.8125rem;margin-top:3px}
+#forest44 .tools45,#forest44 .head45,#forest44 .history45{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#forest44 .head45{justify-content:space-between;margin:6px 0}
+#forest44 .head45 h3{margin:9px 0}
+#forest44 .head45 small{font-weight:460;font-size:.8125rem;color:var(--muted)}
+#forest44 .choose45{display:block;color:var(--muted);font-size:.8125rem;line-height:1.5}
+#forest44 .tools45 label{
+ display:flex;gap:6px;align-items:center;padding-left:11px;flex:1 0 160px;min-width:0;
+ color:var(--muted);background:var(--page);border-radius:14px
+}
+#forest44 .tools45 label svg{flex:none}
+html[data-tone] body #overlay #forest44 .tools45 input{
+ flex:1;min-height:44px;font:inherit;font-size:max(1rem,16px);min-width:0;
+ border:0;box-shadow:none;background:transparent!important;padding:5px 9px 5px 0;color:var(--ink);margin:0
+}
+#forest44 .tools45 input::placeholder{color:var(--muted);font-size:.85rem;opacity:1}
+#forest44 button:is(.batch45,.pending45){color:var(--leaf)!important;font-size:.875rem;display:inline-flex;gap:4px;align-items:center}
+#forest44 button.pending45{padding:2px 5px}
+#forest44 button.pending45:before{content:"";width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1}
+#forest44 button.pending45[aria-pressed=true]:before{content:"✓";background:var(--fern);color:white;border-color:var(--fern)}
+#forest44 .head45 button.batch45{font-weight:600;background:var(--wash)!important;padding:6px 10px}
+#forest44 .history45{margin:0 5px 7px;gap:4px;color:var(--muted);font-size:.8125rem}
+#forest44 .history45 i{display:grid;place-items:center;border-radius:50%;background:var(--card);width:21px;height:21px;font:650 15px/1 system-ui;color:var(--leaf)}
+#forest44 .history45 span:first-child{margin-right:3px}
+#forest44 .history45 span:last-child{margin-left:auto}
+#forest44 .history45 i.miss{color:#ab3845}
+html[data-tone=dark] #forest44 .history45 i.miss{color:#ffb0ae}
+@media(max-width:359px){
+ #forest44 .tools45 label{flex-basis:138px}
+ #forest44 .history45 span:last-child{display:none}
+ #forest44 .tools45 input::placeholder{font-size:.79rem}
+ #forest44 .f44-range.f44-group button{letter-spacing:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) #forest44 .f44-go{animation:show45 .23s var(--ease44) both}
+ html:not([data-still=true]) #forest44 .f44-row>button>svg{transition:transform .2s}
+ html:not([data-still=true]) #forest44 button:active{opacity:.72}
+}
+@keyframes show45{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+
+
+
+/* A single practice island, controls outside the planting grid. */
+#forest44 .periods48{margin-bottom:10px}
+#forest44 .calendar48{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 4px}
+#forest44 .calendar48 button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;border:0}
+#forest44 .calendar48 button:disabled{opacity:.25}
+#forest44 .f44-scene{
+  isolation:isolate;position:relative;overflow:hidden;border-radius:23px;
+  height:clamp(286px,87vw,425px);background:radial-gradient(ellipse at 62% 30%,#45876b 0,transparent 72%),linear-gradient(160deg,#265c46,#0c4038);
+  color:#f4fff1
+}
+#forest44 .f44-scene[data-sky=dawn]{background:radial-gradient(ellipse at 63% 23%,#7e995a,transparent 66%),linear-gradient(150deg,#286451,#103e3b)}
+#forest44 .f44-scene[data-sky=dusk]{background:radial-gradient(ellipse at 66% 20%,#6a7952,transparent 69%),linear-gradient(155deg,#354f40,#163d39 82%)}
+html[data-tone=dark] #forest44 .f44-scene,#forest44 .f44-scene[data-sky=night]{background:radial-gradient(ellipse at 60% 23%,#32586a,transparent 70%),linear-gradient(155deg,#142f39,#09272a)}
+#forest44 .f44-scene:before{position:absolute;inset:0;content:"";background-image:radial-gradient(ellipse at center,#f6efa482 .8px,transparent 1.3px),radial-gradient(ellipse at center,#ffffe76b .6px,transparent 1px);background-position:0 0,38px 15px;background-size:117px 179px,93px 68px;opacity:.65;pointer-events:none}
+#forest44 .land48{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:pan-y;cursor:zoom-in;max-width:none;max-height:none}
+#forest44 .zoom48 canvas,.broad48 #forest44 .land48{touch-action:none;cursor:grab}
+#forest44 .zoom48 canvas:active{cursor:grabbing}
+#forest44 .empty .land48{cursor:auto}
+#forest44 .landTop48{pointer-events:none;position:absolute;inset:10px 10px auto 16px;display:flex;justify-content:space-between;align-items:flex-start}
+#forest44 .landCount48{font-size:.86rem;text-shadow:0 1px 3px #1637276b}
+#forest44 .zoom48 .landCount48{background:#0b292ade;border-radius:16px;padding:6px 12px 8px;margin-left:-6px;border:1px solid #ffffff21}
+#forest44 .landCount48 b{font-weight:620;letter-spacing:-.04em;font-size:1.8rem;line-height:1.2}
+#forest44 .landCount48 small{white-space:nowrap;display:block;font-size:.78rem;color:inherit}
+#forest44 .landButtons48:not([hidden]),#forest44 button.expand48{
+ position:absolute;display:flex;align-items:center;gap:0;background:#102c2aca!important;
+ border-radius:30px;border:1px solid #ffffff29;pointer-events:auto
+}
+#forest44 button.expand48{justify-content:center;top:0;right:0;color:white!important}
+#forest44 .landButtons48{right:9px;bottom:9px}
+#forest44 .landButtons48 button:not(.primary){display:grid;place-items:center;font-size:22px;line-height:1;color:white!important}
+#forest44 .landButtons48 button.reset48{font-size:.78rem;font-weight:540}
+#forest44 .landButtons48 button:disabled{opacity:.48}
+#forest44 .landEmpty48{pointer-events:none;position:absolute;left:50%;top:calc(50% + 13px);translate:-50% -80%;display:grid;justify-items:center}
+#forest44 .landEmpty48 .f44-friend{width:78px;height:78px;filter:drop-shadow(0 4px 5px #17392447)}
+#forest44 .landEmpty48 span+span{padding:5px 12px;border:2px solid #b78546;background:linear-gradient(175deg,#fee6ac,#edc282);border-radius:6px;color:#513818;box-shadow:0 4px 0 #a47440,0 8px 10px #5a3a2140;font-weight:600;white-space:nowrap;font-size:13px}
+#forest44 .f44-group{margin:12px 0 0}
+#forest44 .f44-caption{font-size:.8rem;margin:8px 0 12px;line-height:1.45}
+#forest44 .figures48{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 8px;padding-block:14px;text-align:center;border-block:1px solid var(--line)}
+#forest44 .figures48 div{display:grid;align-content:center;overflow-wrap:anywhere}
+#forest44 .figures48 b{font-size:clamp(17px,5vw,22px);line-height:1.3;letter-spacing:-.03em;font-weight:620}
+#forest44 .figures48 small,#forest44 .trend48 small,#forest44 .barDates48{font-size:.77rem;color:var(--muted);margin-top:4px}
+#forest44 .trend48{padding:14px 0;border-top:1px solid var(--line);margin-top:8px}
+#forest44 .trendHead48,#forest44 .barDates48{display:flex;align-items:center;justify-content:space-between}
+#forest44 .trendHead48 select{margin:0;min-height:44px;width:auto;font-size:14px;border:0;background:var(--page);padding:0 10px;appearance:auto}
+#forest44 .bars48{height:105px;margin-top:14px;display:flex;align-items:end;justify-content:space-around;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 33.3%)}
+#forest44 .bars48 button:not(.primary){display:flex;align-items:flex-end;justify-content:center;min-width:0;flex:1;height:100%}
+#forest44 .bars48 i{display:block;background:var(--leaf);width:64%;max-width:32px;border-radius:5px 5px 0 0;opacity:.52}
+#forest44 .bars48 [aria-pressed=true] i{opacity:1}
+#forest44 .trend48 small{display:block;text-align:center;font-size:.81rem}
+#forest44 .tools45 label{margin:0}
+#forest44 button:focus-visible,#forest44 canvas:focus-visible{outline:2px solid var(--leaf);outline-offset:-2px}
+#forest44 .f44-scene :focus-visible{outline-color:#fff}
+@media(max-width:370px){
+ #forest44 .periods48 button{min-width:0;font-size:13px}
+ #forest44 .figures48 small{font-size:.7rem}
+ #forest44 .landCount48 small{font-size:11px}
+}
+@media(min-width:900px){#forest44 .f44-scene{height:min(57dvh,425px);min-height:295px}}
+html[data-tone] body #overlay>section.f44-sheet.broad48{width:100%;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;overflow:hidden;padding:env(safe-area-inset-top) 8px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#overlay .f44-sheet.broad48>header,#overlay .f44-sheet.broad48:before,.broad48 #forest44 :is(.periods48,.calendar48,.f44-caption,.f44-panel){display:none!important}
+.broad48 #forest44,.broad48 #forest44 .f44-picture,.broad48 #forest44 .f44-columns{flex:1;display:flex;flex-direction:column;min-height:0;align-items:stretch;position:static;gap:0}
+.broad48 #forest44 .f44-scene{flex:1;min-height:0;height:auto}
+@media(prefers-reduced-transparency:reduce){#forest44 .landButtons48:not([hidden]),#forest44 button.expand48{background:#102c2a!important}}
+

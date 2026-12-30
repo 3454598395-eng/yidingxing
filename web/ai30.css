@@ -1,0 +1,51 @@
+/* A document workflow. Keep estimates close to the send control. */
+.ai30-pipe{display:flex;align-items:center;justify-content:space-between;gap:4px;position:relative;margin:5px 0 18px;padding:0 3px}
+.ai30-pipe span{font-size:12px;font-weight:480;color:var(--muted);display:flex;align-items:center;flex:1;gap:6px;white-space:nowrap}
+.ai30-pipe span:after{content:"";flex:1;height:1px;background:var(--line);min-width:4px}
+.ai30-pipe span:last-child{flex:none}.ai30-pipe span:last-child:after{display:none}
+.ai30-pipe .done{color:var(--ink)}
+.ai30-pipe .current{color:var(--blue);font-weight:660}
+.ai30-pipe .current::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+html[data-tone] main.edition .desk .quality .row{gap:6px;align-items:center;justify-content:space-between}
+html[data-tone] main.edition .desk .quality .row h1{line-height:1.2;letter-spacing:-.018em;font-size:clamp(21px,6vw,28px)}
+.quality>.row>.xh-cameo{width:clamp(65px,21vw,102px);align-self:center}
+html[data-tone] main .desk .quality .audit-stats{margin:7px 0 11px}
+html[data-tone] main .desk .quality button.primary{margin-bottom:0;box-shadow:none!important;border-radius:25px}
+html[data-tone] main .desk .v-chips{margin:0 0 11px}
+html[data-tone] body :is(#overlay,main) button.ai30-undo,html[data-tone] main .ai30-renew{color:var(--blue)!important;font-size:14px;background:none!important;display:inline-flex;gap:6px;align-items:center;margin:0 0 6px;padding:6px 2px}
+html[data-tone] body main .ai-wrap .ai-head h1{font:650 24px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.ai30-depth{margin:14px 0 10px;white-space:normal}
+.ai30-depth>[role=group]{display:inline-flex;gap:3px;background:var(--page);padding:3px;border-radius:12px;margin-bottom:9px}
+html[data-tone] body main .ai30-depth button{font-size:13px;min-height:32px;font-weight:520;color:var(--muted)!important;padding:6px 14px;border-radius:10px;background:none!important;position:relative}
+html[data-tone] body main .ai30-depth button[aria-pressed=true]{color:var(--ink)!important;background:var(--card)!important;box-shadow:0 1px 4px #1618261c}
+.ai30-depth .ai30-pane{white-space:pre-wrap;overflow-wrap:anywhere}
+.ai30-depth .ai30-pane>div+div{margin-top:12px}
+.ai30-depth .ai30-pane>div>b{display:block;margin-bottom:3px;font-weight:600}
+html[data-tone] main .ai30-origin,.ai30-depth details{white-space:normal;font-size:14px;padding:8px 0}
+.ai30-origin dl{display:grid;grid-template-columns:45px minmax(0,1fr);gap:6px;line-height:1.5}
+.ai30-origin dt{color:var(--muted)}.ai30-origin dd{margin:0;overflow-wrap:anywhere}
+.ai30-origin summary,.ai30-depth summary,.am-settings summary,.ai30-q summary{cursor:pointer;color:var(--blue)}
+html[data-tone] #overlay .compareList.only-changes .same{display:none}
+html[data-tone] #overlay .compareList .changed{border-left:3px solid #328f7e;padding-left:11px}
+html[data-tone] #overlay #takeDrafts{position:sticky;bottom:0;padding:8px 0;background:var(--card);z-index:3}
+html[data-tone] #overlay #takeDrafts .primary{margin:0}
+.am-grid{display:flex;gap:11px}
+.am-grid div{flex:1;padding:14px;border-radius:16px;background:var(--page);font-size:13px;min-width:0}
+.am-grid b{display:block;font-size:21px;font-weight:590;word-break:break-all;font-variant-numeric:tabular-nums}
+#aiPilot .xh-cameo{max-width:70px}
+.ai30-busy{display:flex;align-items:center;gap:10px;padding:12px 4px}.ai30-busy>div{flex:1}
+.ai30-busy i{display:block;margin-top:8px;border-radius:8px;width:87%;height:9px;background:linear-gradient(90deg,var(--line),var(--v-tint),var(--line));background-size:200%}
+.ai30-busy i+i{width:63%}
+@keyframes ai30-pulse{to{background-position:200%}}
+@media(prefers-reduced-motion:no-preference){html:not([data-still=true]) .ai30-busy i{animation:ai30-pulse 1.65s ease-in-out infinite}}
+html[data-tone] #overlay .ai30-high{color:var(--ink);background:color-mix(in srgb,#d79a44 16%,var(--card));border-radius:12px;font-size:14px;padding:10px 14px}
+html[data-tone] .provider :is(.am-settings,.ai30-provider){margin-top:12px;margin-bottom:15px}
+@media(max-width:360px){.ai30-pipe span{gap:3px}.ai30-pipe{padding:0}.ai30-pipe .current::before{display:none}}
+
+dialog.redact30{inset:0;margin:auto;z-index:150;width:min(620px,96vw);max-height:94dvh;overflow:auto;background:var(--card);color:var(--ink);border:0;padding:16px;border-radius:22px}
+.redact30::backdrop{background:#1012258a;backdrop-filter:blur(8px)}
+.redact30-frame{display:flex;justify-content:center;align-items:center;min-height:110px;background:var(--page);border-radius:14px;overflow:hidden;margin:12px auto}
+.redact30-frame canvas{touch-action:none;max-width:100%;max-height:49dvh;width:auto;height:auto;flex:none;cursor:crosshair}
+.redact30-buttons{display:flex;gap:10px}
+.redact30-buttons button{flex:1;min-height:42px;font-size:14px;border-radius:12px;color:var(--ink);background:var(--page)}
+.redact30-buttons button[aria-pressed=true]{background:var(--ink);color:var(--card)}

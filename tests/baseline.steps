@@ -1,0 +1,8 @@
+// Optional, for use with an unmodified v0.2 index.html as argument 5 of Layout.
+window.mem=null, db={transaction:()=>({objectStore:()=>({put:data=>{window.mem=JSON.stringify(data)}})})},clearTimeout(timer),$('msg').textContent=''
+pending=C.dedupe(Documents.parseJSON(fixture)),add(fixture.name),start()
+window.measure=()=>{document.getAnimations().forEach(a=>a.finish());const bottom=s=>Math.max(0,Math.ceil(document.querySelector(s).getBoundingClientRect().bottom-innerHeight));return JSON.stringify({width:innerWidth,height:innerHeight,n:idx+1,chars:session.rows[idx].stem.length,scroll:bottom('.opt:last-child'),buttonScroll:bottom('.q-move button')})},void 0
+measure()
+jump(1),measure()
+jump(2),measure()
+jump(3),measure()

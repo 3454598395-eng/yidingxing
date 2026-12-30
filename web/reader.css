@@ -1,0 +1,101 @@
+/* The shell stays within the usable viewport. Only the reading surface scrolls. */
+main.quiz,main.exam{
+  height:100vh;height:100dvh;min-height:0;
+  display:flex;flex-direction:column;
+  padding:calc(9px + env(safe-area-inset-top)) var(--pad) calc(12px + env(safe-area-inset-bottom));
+}
+.q-head,.q-move,.q-number,.q-head+.progress{flex:none}
+.q-head{font-size:18px;gap:9px}
+.q-head span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;margin:0 3px;font-weight:610}
+.q-head .round{width:42px;height:42px}
+.q-head+.progress{margin:12px 0 3px;height:5px}
+.q-number,.q-counter{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.q-number{min-height:48px}
+.q-counter,.jump-label{background:none;padding:0;min-height:44px;white-space:nowrap}
+.q-counter b{font:normal 32px/1 Georgia,"Times New Roman",var(--serif);color:#203e61}
+.q-counter span{margin-top:6px;font-size:15px}
+.q-counter svg{color:var(--blue);margin-left:-3px}
+.q-number .separator{height:16px;margin:0 5px}
+.q-number small{font-size:14px}
+.jump-label{margin-left:auto;font-size:14px;color:var(--blue);padding:0 2px}
+#clock{margin-left:auto;color:#17538f;font-weight:600}
+.q-reader{
+  flex:auto;min-height:0;overflow:auto;overscroll-behavior-y:contain;overflow-anchor:none;
+  margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 8px;scrollbar-width:thin;
+  --heading:clamp(23px,6.1vw,27px);--question:18px;--option:17px;--row:58px;--ratio:1.58
+}
+.q-reader.dense{--question:17px;--option:16px;--row:47px;--ratio:1.55}
+.q-reader.compact{--heading:21px;--question:16px;--option:15px;--row:46px;--ratio:1.48}
+.q-reader.large{--heading:29px;--question:21px;--option:19px;--row:61px;--ratio:1.63}
+.q-title{font:700 var(--heading)/1.47 var(--serif);margin:clamp(14px,3.4vh,32px) 0 24px;white-space:pre-wrap;letter-spacing:.005em}
+.q-title>span{display:block}
+.q-title>span+span{margin-top:.46em}
+.q-title .prompt{font-weight:610;color:#1f4268}
+.q-title.long,.dense .q-title{font:480 var(--question)/var(--ratio) -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;letter-spacing:0;margin:4px 0 12px;text-wrap:wrap}
+.q-reader img{display:block;margin:0 auto 12px}
+.sheet{border-radius:22px;overflow:hidden;background:#ffffffbd}
+.opt{
+  position:relative;display:flex;align-items:center;width:100%;text-align:left;gap:13px;
+  min-height:var(--row);padding:11px 35px 11px 14px;line-height:1.46;font-size:var(--option);font-weight:450;
+  background:none;border:1px solid transparent;border-radius:0;
+}
+.opt:focus-visible{outline-offset:-3px}
+.opt+.opt{border-top-color:var(--line)}
+.opt .letter{
+  display:grid;place-items:center;width:31px;height:31px;border:1px solid #c7d9f3;
+  background:#f6faff;color:#386496;border-radius:99px;flex:none;font-size:16px;font-weight:520
+}
+.opt.multi .letter{border-radius:9px}
+.opt>span:nth-child(2){flex:1;min-width:0;white-space:pre-wrap}
+.opt>svg{position:absolute;right:12px;width:19px}
+.dense .opt,.compact .opt{padding:8px 30px 8px 12px;gap:11px}
+.dense .opt .letter,.compact .opt .letter{width:28px;height:28px;font-size:15px}
+.dense .opt>svg,.compact .opt>svg{right:9px;width:17px}
+.opt.picked,.opt.correct,.opt.mistake{border:1px solid #fff;border-radius:16px}
+.opt.picked+.opt,.opt.correct+.opt,.opt.mistake+.opt{border-top-color:transparent}
+.opt.picked{color:#0658b3;background:linear-gradient(108deg,#e4f2ff,#d9ebff);box-shadow:inset 0 0 0 1px #c3e0ff}
+.opt.picked .letter{background:var(--accent);color:#fff;border-color:transparent}
+.opt.correct,.ok{color:#05694f;background:#e0f7ef}
+.opt.mistake,.bad{color:#ac3b2b;background:#ffede9}
+.opt.correct .letter{color:white;background:var(--mint);border-color:transparent}
+.opt.mistake .letter{color:white;background:#c94737;border-color:transparent}
+.attention{color:#89500c;background:#fff6e3}
+.q-move{position:relative;padding:10px 0 0}
+.q-move .primary{margin:0;min-height:50px;font-size:17px;padding:12px 16px}
+.q-feedback{margin:13px 0 0;padding:16px 17px;color:var(--ink);border-radius:20px;background:#ffffffdb}
+.q-feedback h3{margin:0 0 9px;display:flex;gap:8px;align-items:center}
+.q-feedback h3:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+.q-feedback.ok h3{color:var(--mint)}.q-feedback.bad h3{color:#b6412e}.q-feedback.attention h3{color:#9c5810}
+.q-feedback p{line-height:1.6;font-size:var(--option)}
+.q-feedback .link{font-size:14px;padding:7px 0 0}
+.more-list .list-item{justify-content:flex-start;gap:12px}
+.read-size{display:flex;gap:4px;background:#dce7f680;padding:4px;border-radius:16px;margin-bottom:12px}
+.read-size button{flex:1;min-height:44px;border-radius:13px;padding:8px;background:transparent;color:var(--muted)}
+.read-size button:first-child{font-size:14px}.read-size button:last-child{font-size:18px}
+.read-size button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 5px #1e569312}
+main .ai-wrap .ai-original .case-text{font-size:17px;line-height:1.55;font-weight:450}
+main .ai-wrap .ai-opts b{color:var(--blue)}
+main .ai-wrap .ai-actions .ai-skip{color:var(--blue)}
+main .ai-wrap .ai-box{background:linear-gradient(150deg,#fff,#f7f5ffdb)}
+main .ai-wrap .ai-title b{color:#52439d}
+@media(max-height:730px),(max-width:360px){
+  main.quiz,main.exam{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .q-head{font-size:17px;gap:6px}.q-number{min-height:44px;gap:5px}
+  .q-head+.progress{margin:7px 0 1px}
+  .q-title{margin:13px 0 16px}
+  .q-counter b{font-size:27px}
+  .q-number .separator{margin:0 3px}
+  .q-number small,.jump-label{font-size:13px}
+  .q-reader.normal{--row:51px;--option:16px}
+  .dense.normal{--row:47px;--question:16.5px;--ratio:1.52}
+  .opt{gap:9px;padding:8px 32px 8px 11px}
+  .q-move{padding-top:7px}.q-move .primary{min-height:46px;padding:10px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  main.quiz,main.exam{padding-left:max(env(safe-area-inset-left),var(--pad));padding-right:max(env(safe-area-inset-right),var(--pad))}
+  .q-head{min-height:36px}.q-head .round{width:35px;height:35px}
+  .q-number{min-height:34px}.q-counter,.jump-label{min-height:34px}
+  .q-counter b{font-size:23px}.q-head+.progress{margin-top:5px;height:3px}
+  .q-title.long,.dense .q-title{margin-top:1px}
+  .q-move .primary{min-height:42px;padding:7px}
+}

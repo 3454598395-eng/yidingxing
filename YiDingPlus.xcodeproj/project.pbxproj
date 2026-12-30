@@ -1,0 +1,366 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E60AFB9B15F44E65823E0B2 /* FocusRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65A225D924466722EC6883 /* FocusRecord.swift */; };
+		3AE1D96CECFA6749EB20C833 /* FocusRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65A225D924466722EC6883 /* FocusRecord.swift */; };
+		503A005C2C1C94FAE61A3CB7 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = E4F1024A339C2DEC7A56A4E1 /* index.html */; };
+		62C88FB547CD3FB9E6C2F766 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A3DDE8ABC8A3CE7CCCCBC65 /* Assets.xcassets */; };
+		7C69E3C2C20F25C10C1437CC /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03D3C811A531DCA1E23B2A43 /* App.swift */; };
+		80D85118066A97C4D5B4C798 /* Archive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E0AB0D5F25FAA2EEC09CCFE /* Archive.swift */; };
+		B5346832A4DE513A8B886B27 /* Portal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77FEC7F96251C92CF528CCD6 /* Portal.swift */; };
+		C0376417159AA23C83B5CB93 /* Today.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF48676D90E583D3C9F49832 /* Today.swift */; };
+		D2C2B65D471CC454025EC7CC /* YiDingToday.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CD51C111F8B08BD3FC2BC9AD /* YiDingToday.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F28260BC7E1ED495FA8B53FA /* Campus41.json in Resources */ = {isa = PBXBuildFile; fileRef = E66380971FF8B66583A14132 /* Campus41.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		47E37233DE8F360E522962D5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 30CF2EE1ADA1D0DA63A4E8BC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2489847CE291A6D643C1D8A9;
+			remoteInfo = YiDingToday;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6EA3903EFF615747F6AEE6B5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D2C2B65D471CC454025EC7CC /* YiDingToday.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		03D3C811A531DCA1E23B2A43 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		2E0AB0D5F25FAA2EEC09CCFE /* Archive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Archive.swift; sourceTree = "<group>"; };
+		3A3DDE8ABC8A3CE7CCCCBC65 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		77FEC7F96251C92CF528CCD6 /* Portal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Portal.swift; sourceTree = "<group>"; };
+		9A65A225D924466722EC6883 /* FocusRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusRecord.swift; sourceTree = "<group>"; };
+		AF48676D90E583D3C9F49832 /* Today.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Today.swift; sourceTree = "<group>"; };
+		CD51C111F8B08BD3FC2BC9AD /* YiDingToday.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = YiDingToday.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E4F1024A339C2DEC7A56A4E1 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		E66380971FF8B66583A14132 /* Campus41.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Campus41.json; sourceTree = "<group>"; };
+		E7E98BE79B79AFD1D39813AD /* YiDingXing.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = YiDingXing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		4D8F9DD68602C532CBCC5591 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				AF48676D90E583D3C9F49832 /* Today.swift */,
+			);
+			name = Widget;
+			path = extras/Widget;
+			sourceTree = "<group>";
+		};
+		AEBC60A5F6537B7AD26D8F07 = {
+			isa = PBXGroup;
+			children = (
+				E4F1024A339C2DEC7A56A4E1 /* index.html */,
+				CDEF02E5BA89C8289F0FC4C6 /* ios */,
+				FCE40978277490441ECDBC8C /* web */,
+				4D8F9DD68602C532CBCC5591 /* Widget */,
+				D8663E26A205A95516507071 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CDEF02E5BA89C8289F0FC4C6 /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				03D3C811A531DCA1E23B2A43 /* App.swift */,
+				2E0AB0D5F25FAA2EEC09CCFE /* Archive.swift */,
+				3A3DDE8ABC8A3CE7CCCCBC65 /* Assets.xcassets */,
+				9A65A225D924466722EC6883 /* FocusRecord.swift */,
+				77FEC7F96251C92CF528CCD6 /* Portal.swift */,
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+		D8663E26A205A95516507071 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CD51C111F8B08BD3FC2BC9AD /* YiDingToday.appex */,
+				E7E98BE79B79AFD1D39813AD /* YiDingXing.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FCE40978277490441ECDBC8C /* web */ = {
+			isa = PBXGroup;
+			children = (
+				E66380971FF8B66583A14132 /* Campus41.json */,
+			);
+			path = web;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2489847CE291A6D643C1D8A9 /* YiDingToday */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9528856FB815EC91CC21248B /* Build configuration list for PBXNativeTarget "YiDingToday" */;
+			buildPhases = (
+				869DA35F38B07A045D5E15B1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = YiDingToday;
+			packageProductDependencies = (
+			);
+			productName = YiDingToday;
+			productReference = CD51C111F8B08BD3FC2BC9AD /* YiDingToday.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C434BEF1AC02CA6FDFE711F6 /* YiDingXing */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14304F9E8381B6D091D9C4F6 /* Build configuration list for PBXNativeTarget "YiDingXing" */;
+			buildPhases = (
+				9C33A02B70E46F8DF8C78D15 /* Sources */,
+				AC122B1D3269089641F4A865 /* Resources */,
+				6EA3903EFF615747F6AEE6B5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				101E4BFD73FF49E5A233AA10 /* PBXTargetDependency */,
+			);
+			name = YiDingXing;
+			packageProductDependencies = (
+			);
+			productName = YiDingXing;
+			productReference = E7E98BE79B79AFD1D39813AD /* YiDingXing.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		30CF2EE1ADA1D0DA63A4E8BC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = C8CB74FC9454440396A54AE3 /* Build configuration list for PBXProject "YiDingPlus" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = AEBC60A5F6537B7AD26D8F07;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D8663E26A205A95516507071 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C434BEF1AC02CA6FDFE711F6 /* YiDingXing */,
+				2489847CE291A6D643C1D8A9 /* YiDingToday */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC122B1D3269089641F4A865 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62C88FB547CD3FB9E6C2F766 /* Assets.xcassets in Resources */,
+				F28260BC7E1ED495FA8B53FA /* Campus41.json in Resources */,
+				503A005C2C1C94FAE61A3CB7 /* index.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		869DA35F38B07A045D5E15B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E60AFB9B15F44E65823E0B2 /* FocusRecord.swift in Sources */,
+				C0376417159AA23C83B5CB93 /* Today.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C33A02B70E46F8DF8C78D15 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7C69E3C2C20F25C10C1437CC /* App.swift in Sources */,
+				80D85118066A97C4D5B4C798 /* Archive.swift in Sources */,
+				3AE1D96CECFA6749EB20C833 /* FocusRecord.swift in Sources */,
+				B5346832A4DE513A8B886B27 /* Portal.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		101E4BFD73FF49E5A233AA10 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2489847CE291A6D643C1D8A9 /* YiDingToday */;
+			targetProxy = 47E37233DE8F360E522962D5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4D439860844901B0EC27786B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = extras/Widget.entitlements;
+				CURRENT_PROJECT_VERSION = 49;
+				INFOPLIST_FILE = extras/Today.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = app.weber.ydx.preview.today;
+				PRODUCT_NAME = YiDingToday;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7C4A0E72A7FFD0C9AF43F0C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = extras/App.entitlements;
+				CURRENT_PROJECT_VERSION = 49;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "医定行";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于拍摄你选择的试卷，确认后识别文字。";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "允许在同一局域网与选择的设备同步题库。";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = app.weber.ydx.preview;
+				PRODUCT_NAME = YiDingXing;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) YDX_EXTRAS";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		821E1F1E71B9787ED3C3D3E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		8B9418AFC3E93C78C4AF4A5C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		A436FE77C8C3F000FA1485CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = extras/App.entitlements;
+				CURRENT_PROJECT_VERSION = 49;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "医定行";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于拍摄你选择的试卷，确认后识别文字。";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "允许在同一局域网与选择的设备同步题库。";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = app.weber.ydx.preview;
+				PRODUCT_NAME = YiDingXing;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) YDX_EXTRAS";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A6BFD86C69C39029063291F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = extras/Widget.entitlements;
+				CURRENT_PROJECT_VERSION = 49;
+				INFOPLIST_FILE = extras/Today.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 4.8;
+				PRODUCT_BUNDLE_IDENTIFIER = app.weber.ydx.preview.today;
+				PRODUCT_NAME = YiDingToday;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		14304F9E8381B6D091D9C4F6 /* Build configuration list for PBXNativeTarget "YiDingXing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7C4A0E72A7FFD0C9AF43F0C5 /* Debug */,
+				A436FE77C8C3F000FA1485CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9528856FB815EC91CC21248B /* Build configuration list for PBXNativeTarget "YiDingToday" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D439860844901B0EC27786B /* Debug */,
+				A6BFD86C69C39029063291F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C8CB74FC9454440396A54AE3 /* Build configuration list for PBXProject "YiDingPlus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B9418AFC3E93C78C4AF4A5C /* Debug */,
+				821E1F1E71B9787ED3C3D3E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 30CF2EE1ADA1D0DA63A4E8BC /* Project object */;
+}

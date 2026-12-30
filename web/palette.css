@@ -1,0 +1,96 @@
+
+/* The ink colour stays steady. Accents distinguish sections and states. */
+html[data-tone=mist][data-accent=varied],html[data-tone=light][data-accent=varied]{
+ --page:#f5f5f7;--line:#e7e6eb;--ink:#1c1c21;--card:#fff;--muted:#696974
+}
+html[data-accent=varied],html[data-accent=varied] main.edition{
+ --hue:#bb3b5e;--rich:#b73354;--glow:#da4864;--night:#ff9bae;
+}
+html[data-accent=varied]:is([data-area=题库],[data-area=导入]),html[data-accent=varied] main.edition:is([data-area=题库],[data-area=导入]){
+ --hue:#b85519;--rich:#a84013;--glow:#d9651d;--night:#ffaf6b
+}
+html[data-accent=varied][data-area=资料],html[data-accent=varied] main.edition[data-area=资料]{
+ --hue:#087c71;--rich:#08685e;--glow:#099687;--night:#67e3c6
+}
+html[data-accent=varied][data-area=复习],html[data-accent=varied] main.edition[data-area=复习]{
+ --hue:#b13359;--rich:#ad2d52;--glow:#dd4e70;--night:#ff9cba
+}
+html[data-accent=varied]:is([data-area=我的],[data-area=设置],[data-area=统计],[data-area=学习],[data-area=AI\ 服务],[data-area=AI\ 核对],[data-area=整理中心]),
+html[data-accent=varied] main.edition:is([data-area=我的],[data-area=设置],[data-area=统计],[data-area=学习],[data-area=AI\ 服务],[data-area=AI\ 核对],[data-area=整理中心]){
+ --hue:#7641bc;--rich:#642cb4;--glow:#8e55dc;--night:#d4adff
+}
+html[data-accent=varied][data-area=练习],html[data-accent=varied] main.edition[data-area=练习]{
+ --hue:#7046c0;--rich:#6034b6;--glow:#8853d5;--night:#ceafff
+}
+html[data-accent=varied],html[data-accent=varied] main.edition,html[data-accent=varied] #overlay{
+ --accent:var(--hue);--blue:var(--hue);--press:var(--rich);--key:var(--ink);--quiet-text:color-mix(in srgb,var(--ink) 75%,var(--muted));
+ --v-tint:color-mix(in srgb,var(--hue) 9%,var(--card));--v-soft:var(--v-tint);--sky:var(--v-tint);--aqua:var(--v-tint);
+ accent-color:var(--accent)
+}
+html[data-tone=dark][data-accent=varied],html[data-tone=dark][data-accent=varied] main.edition,html[data-tone=dark][data-accent=varied] #overlay{
+ --blue:var(--night);--accent:var(--hue);--v-tint:color-mix(in srgb,var(--night) 16%,var(--card))
+}
+html[data-accent=varied] body main.edition:not(.home) .primary:not(.bank-entry),
+html[data-accent=varied] body #overlay button.primary{
+ color:white!important;background:linear-gradient(113deg,color-mix(in srgb,var(--glow) 70%,var(--hue)),var(--rich))!important;
+ box-shadow:inset 0 1px 1px #ffffff32,0 1px 2px #16082118,0 6px 13px -9px var(--rich)!important
+}
+html[data-accent=varied] body main.edition .q-reader .sheet button.opt:not(.correct,.mistake,.picked) .letter{
+ background:color-mix(in srgb,var(--ink) 5.3%,var(--card))!important;color:var(--quiet-text)!important
+}
+html[data-accent=varied] body main.edition .q-reader .sheet button.opt.picked .letter{background:var(--hue)!important;box-shadow:0 3px 7px -4px var(--rich)}
+html[data-accent=varied] body main.edition .q-reader .sheet button.opt.picked>span:nth-child(2){color:var(--ink)!important}
+html[data-accent=varied] .journey b{background:linear-gradient(90deg,#ff9755,#e35a8e 44%,#8959df 90%,#7046c0)}
+html[data-accent=varied] .journey i::after{background:#8455d7}
+html[data-accent=varied] body main.edition .q-move button.primary:not(.bank-entry){background:linear-gradient(108deg,#7954d2,#6740b8 86%)!important}
+html[data-accent=varied] body main.edition .q-move button.primary.ready:not(.bank-entry){background:linear-gradient(105deg,#b43367,#903b98 40%,#7343c5 92%)!important}
+html[data-accent=varied] body main.edition .q-counter b{color:var(--ink)!important}
+html[data-accent=varied] body main.edition .q-reader .q-feedback .v-tag:nth-child(3n+1){color:#147666!important;color:light-dark(#147666,#78e7c8)!important;background:color-mix(in srgb,#29bd93 12%,var(--card))!important}
+html[data-accent=varied] body main.edition .q-reader .q-feedback .v-tag:nth-child(3n+2){color:#a75110!important;color:light-dark(#a75110,#ffbf80)!important;background:color-mix(in srgb,#fe9638 14%,var(--card))!important}
+html[data-accent=varied] .edition .q-head button[aria-label=取消收藏] svg,html[data-accent=varied] .quick-note svg{color:#dc8816}
+html[data-accent=varied] body main.edition.home .hero.folio-focus button.primary{color:#281f28!important}
+html[data-accent=varied] .edition .folio-body::before{background:linear-gradient(103deg,#29132f99 0%,#220c254d 45%,transparent 77%)}
+html[data-accent=varied] .edition .hero:has(.tide) .folio-body::before{background:linear-gradient(103deg,#012b2ab8 0%,#0c293956 46%,transparent 76%)}
+html[data-accent=varied] .edition .hero:has(.dawn) .folio-body::before{background:linear-gradient(103deg,#241045a6 0%,#22083956 46%,transparent 76%)}
+html[data-accent=varied] body .edition .quick-action:first-child svg{color:#d45050}
+html[data-accent=varied] body .edition .quick-action:nth-child(2) svg{color:#008477}
+html[data-accent=varied] body .edition .quick-action:nth-child(3) svg{color:#8a56cb}
+html[data-accent=varied] .star-seal{color:#8644c3;background:linear-gradient(135deg,#f9def0,#efe7ff 80%)}
+html[data-accent=varied] body .edition .study-metrics .study-progress{color:var(--blue)}
+html[data-accent=varied] .study-metrics .study-progress .ring-value{stroke:url(#daily-spectrum)}
+html[data-accent=varied] .edition .profile-link,html[data-accent=varied] .edition .start-due{color:#33243e!important}
+html[data-accent=varied] .edition .review-tools button:first-child svg{color:#d84a6e}
+html[data-accent=varied] body .edition .review-tools button:last-child svg{color:#138b77}
+html[data-accent=varied] .edition .due-card{
+ background:radial-gradient(ellipse at 91% 8%,#ffcd6a 0,transparent 46%),linear-gradient(112deg,#7c265d,#c4395c 52%,#ff825c)
+}
+html[data-accent=varied] .edition .due-card .review-leaf:nth-child(1){background:#7554bd}
+html[data-accent=varied] .edition .due-card .review-leaf:nth-child(2){background:#ffce78}
+html[data-accent=varied] .edition .due-card .review-leaf:last-child{background:#fffcf6;color:#b52b55}
+html[data-accent=varied] .edition .review-leaf:last-child::before,html[data-accent=varied] .edition .review-leaf:last-child::after{background:#e7b8aa}
+html[data-accent=varied] body main.edition .d-action:nth-child(3n+2)>svg:first-child{color:#078977}
+html[data-accent=varied] body main.edition .d-action:nth-child(3n)>svg:first-child{color:#9360cd}
+html[data-accent=varied] body main.edition .d-action:nth-child(3n+1)>svg:first-child{color:#d96823}
+html[data-accent=varied] .edition :is(.s-head,.s-tabs) svg,html[data-accent=varied] .edition .s-head button{color:var(--blue)!important}
+html[data-accent=varied] .edition :is(.q-feedback .between button,.s-item .round){color:var(--quiet-text)!important}
+html[data-accent=varied] .edition .shelf-upload svg,html[data-accent=varied] .edition .ai-entry .star-seal svg{color:inherit!important}
+html[data-accent=varied] body :is(main,#overlay) .v-item:nth-child(4n+1){--tile-color:#a147c2}
+html[data-accent=varied] body :is(main,#overlay) .v-item:nth-child(4n+3){--tile-color:#c54368}
+html[data-accent=varied] body :is(main,#overlay) .v-item:nth-child(4n+4){--tile-color:#c76a20}
+html[data-accent=varied] .edition .v-bar [role=separator]:active i{background:var(--blue)}
+html[data-accent=varied] .edition .home-head .round:last-child{color:var(--blue)!important}
+html[data-tone=dark] .edition .star-seal{color:#deb1ff;background:#402d4e}
+
+
+.color-row{display:flex;align-items:center;gap:4px;overflow:hidden;margin:5px 0 14px;height:10px;border-radius:9px}
+.color-row i{flex:1;height:100%;border-radius:2px}
+html[data-tone=dark][data-accent=varied] body main.edition .q-reader .q-feedback .v-tag:nth-child(3n+1){color:#78e7c8!important}
+html[data-tone=dark][data-accent=varied] body main.edition .q-reader .q-feedback .v-tag:nth-child(3n+2){color:#ffbf80!important}
+html[data-tone=dark][data-accent=varied] .journey i::after{background:#c6a9ff}
+html[data-accent=varied] body main.edition .review-tools button{color:var(--key)!important}
+html[data-accent=varied] body main.edition .review-tools+.v-chips{justify-content:space-between;gap:5px}
+html[data-accent=varied] body main.edition .review-tools+.v-chips button{background:var(--card)!important;font-weight:530;font-size:14px;padding:9px 13px;border-radius:18px;box-shadow:var(--edge)!important;color:var(--blue)!important}
+html[data-accent=varied] body main.edition .review-tools+.v-chips button:nth-child(2){color:color-mix(in srgb,#0b9582 72%,var(--ink))!important}
+html[data-accent=varied] body main.edition .review-tools+.v-chips button:nth-child(3){color:color-mix(in srgb,#9950dc 72%,var(--ink))!important}
+@media(max-width:364px){html[data-accent=varied] body main.edition .review-tools+.v-chips button{padding:8px 9px;font-size:13px}}
+

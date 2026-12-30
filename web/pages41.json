@@ -1,0 +1,9 @@
+{
+  "exam":     ["教务","考试","https://jwgl-haust-edu-cn-s.haust.edu.cn/eams/stdExamTable.action"],
+  "schedule": ["教务","课表","https://jwgl-haust-edu-cn-s.haust.edu.cn/eams/courseTableForStd.action"],
+  "room":     ["教务","空教室","https://idle-classroom.haust.edu.cn/h5/"],
+  "grade":    ["教务","成绩","https://jwgl-haust-edu-cn-s.haust.edu.cn/eams/homeExt.action"],
+  "course":   ["学习通","课程","https://mooc1-api.chaoxing.com/mycourse/backclazzdata?view=json&mcode="],
+  "work":     ["学习通","作业","https://mooc1-api.chaoxing.com/work/stu-work"],
+  "cxexam":   ["学习通","考试","https://mooc1-api.chaoxing.com/exam-ans/exam/phone/examcode"]
+}

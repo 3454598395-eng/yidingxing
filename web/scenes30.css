@@ -1,0 +1,17 @@
+.xh-fog{position:absolute;inset:-13%;border-radius:48%;pointer-events:none;background:radial-gradient(ellipse at var(--x) var(--y),transparent 0,transparent var(--size),#f5fcffdc calc(var(--size) + 17%),#f7fbffcb 70%,transparent 93%);mask-image:radial-gradient(ellipse at center,black 40%,transparent 70%)}
+html[data-tone=dark] .xh-fog{filter:brightness(.76)}
+.xh-cameo{display:block;width:84px;height:auto;aspect-ratio:312/340;object-fit:contain;pointer-events:none;user-select:none}
+.first-print>.xh-cameo{position:absolute;right:4%;top:8%;width:28%;height:auto;aspect-ratio:239/212;transform:rotate(6deg);filter:drop-shadow(0 2px 4px #221c3733)}
+html[data-tone] main #reviewRows>.xh-cameo{margin:16px auto 0}
+html[data-tone] main #reviewRows>.xh-cameo+.empty{margin-top:0;padding:3px 0 16px}
+.today-plan{position:relative}
+.xh-cheer{position:absolute;bottom:7px;left:10px;right:10px;top:38px;background:var(--card);border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:610;pointer-events:none}
+.xh-cheer .xh-cameo{height:100%;width:auto}
+@keyframes xh-stretch{0%,100%{transform:none}43%{transform:translateY(-4px) rotate(-5deg) scale(1.06)}66%{transform:rotate(3deg) scale(1.01)}}
+@keyframes xh-paper{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) .xh-cheer .xh-cameo{animation:xh-stretch 1.5s .23s ease-in-out}
+ html:not([data-still=true]) .xh-cameo:is([data-mood=ai],[data-mood=sort]){animation:xh-paper 2.2s ease-in-out infinite}
+}
+@media(max-height:510px){.first-print>.xh-cameo{width:63px}}
+

@@ -1,0 +1,35 @@
+html[data-tone] main .sheet.p30-two .opt:nth-child(n+3){display:none!important}
+html[data-tone] main .q-reader .sheet>.p30-judge{display:flex;align-items:center;gap:10px;margin-bottom:5px;padding:9px 10px;background:var(--card);border-radius:17px;min-height:57px}
+.p30-judge>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+.p30-judge>div{display:flex;gap:5px}
+html[data-tone] body main .p30-judge button{width:40px;height:41px;border:none;padding:0;display:grid;place-items:center;border-radius:13px;background:var(--page)!important;color:var(--muted)!important}
+html[data-tone] body main .p30-judge button[aria-pressed=true]{background:#14786b!important;color:white!important}
+html[data-tone] body main .p30-judge button[aria-pressed=true]:last-child{background:#af3f59!important}
+html[data-tone] body main :is(#p30-count,.p30-mode-info){font-size:13px;font-weight:520;color:var(--muted);margin:0 0 9px 2px}
+html[data-tone] body main[data-mode30=防背答案] .opt:not(.correct,.mistake) .letter{font-size:0!important;position:relative}
+main[data-mode30=防背答案] .opt:not(.correct,.mistake) .letter::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p30-modes .v-list{margin-top:12px}
+.p30-timeline article{display:grid;gap:5px;padding:13px 0 13px 18px;border-left:2px solid var(--line);position:relative;margin-left:5px}
+.p30-timeline article:before{content:"";position:absolute;left:-5px;width:8px;height:8px;border-radius:50%;top:19px;background:var(--blue)}
+html[data-tone] .p30-timeline small{margin:0}
+html[data-tone] .p30-timeline b{font-size:15px;overflow-wrap:anywhere}
+html[data-tone] main .p30-trace{color:var(--blue)!important;background:none!important;padding:7px 0;margin:0;font-size:14px}
+/* The pinned quote gets its own row and never covers the scroll viewport. */
+.v-split>.p30-case-stack{flex:0 0 var(--ratioV);display:flex;flex-direction:column;gap:5px;min-width:0;min-height:0;overflow:hidden}
+.v-split.expanded>.p30-case-stack{flex:1}
+.v-split .p30-case-stack>.v-source{flex:1 1 0;min-width:0;min-height:0}
+.p30-pin{display:flex;align-items:stretch;flex:0 1 auto;min-height:0;max-height:45%;overflow:hidden;border-radius:13px;background:color-mix(in srgb,#eab241 16%,var(--card));white-space:pre-wrap}
+.p30-pin>span{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:9px 0 9px 12px;font-size:14px;line-height:1.45}
+html[data-tone] main .p30-pin .round{width:42px;min-height:0;height:auto;max-height:44px;align-self:stretch;flex:none;color:var(--key);box-shadow:none;background:transparent}
+html[data-tone] main .p30-pin .round svg{width:17px;height:17px}
+.p30-labs summary{padding-block:9px;color:var(--blue);font-size:14px;font-weight:550;cursor:pointer}
+.p30-labs table{font-size:14px;width:100%;border-collapse:collapse;margin-bottom:5px}
+.p30-labs :is(th,td){text-align:left;font-weight:430;padding:5px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.p30-labs td{font-variant-numeric:tabular-nums}
+.p30-labs td:last-child{color:var(--muted)}
+.p30-labs tr:nth-child(odd){background:var(--page)}
+html[data-tone] main .v-source .p30-labs small{font-size:12px}
+@media(max-width:365px){
+ .p30-judge>div{flex-direction:column;gap:4px}
+ html[data-tone] body main .p30-judge button{width:43px;height:35px}
+}

@@ -1,0 +1,131 @@
+/* The rail is independent of each page and sits above the safe area. */
+html body .dock-bar{
+  --rail:rgba(255,255,255,.9);--rim:rgba(255,255,255,.96);--smoke:#1726371b;
+  --gel-top:color-mix(in srgb,var(--accent),white 9%);--gel-bottom:color-mix(in srgb,var(--accent),#102654 13%);
+  --glyph:#394353;--contrast:white;
+  display:block;position:relative;height:63px;padding:0;border:none!important;max-width:446px;
+  margin-inline:auto;border-radius:36px;isolation:isolate;overflow:visible;
+  box-shadow:none!important;background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+html body nav.dock-bar{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - clamp(28px,10vw,60px));z-index:4}
+html body nav.dock-bar[hidden]{display:none!important}
+html[data-tone=paper] body .dock-bar{--rail:rgba(255,253,248,.9);--glyph:#443a34}
+html[data-tone=dark] body .dock-bar{--rail:rgba(42,44,49,.91);--glyph:#eceef6;--rim:#ffffff15;--smoke:#0005}
+html body .dock-bar[data-style=ink]{--gel-top:#242630;--gel-bottom:#151722}
+html[data-tone=dark] body .dock-bar[data-style=ink]{--gel-top:#fafbff;--gel-bottom:#e4e7ee;--contrast:#1b1c21}
+html body .dock-bar[data-style=lens]{--rail:color-mix(in srgb,var(--card) 75%,var(--v-soft) 25%);--gel-top:#ffffff;--gel-bottom:color-mix(in srgb,var(--v-soft) 83%,white);--contrast:var(--blue)}
+html[data-tone=dark] body .dock-bar[data-style=lens]{--gel-top:#626b79;--gel-bottom:#383e47;--contrast:white}
+.d-rail,.d-half{position:absolute;inset:0;border-radius:inherit;background:var(--rail);box-shadow:0 6px 21px -4px var(--smoke),0 1.5px 3px #1120360d,0 0 0 .6px #737b8e22,inset 0 0 0 1px var(--rim);-webkit-backdrop-filter:blur(19px) saturate(147%);backdrop-filter:blur(19px) saturate(147%);pointer-events:none}
+.d-half{display:none;top:4px;bottom:4px}.d-right{left:auto}.d-left{right:auto}
+[data-style=islands] .d-rail{display:none}[data-style=islands] .d-half{display:block}
+.d-drawing{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
+.d-normal{color:var(--glyph)}.d-invert,.d-flying{color:var(--contrast)}
+.d-flying,[data-style=islands] .d-invert{display:none}[data-style=islands] .d-flying{display:inline}
+.d-focus{stroke:#ffffff22;stroke-width:1px}
+[data-style=lens] .d-focus{stroke:var(--rim);filter:drop-shadow(0px 2px 2px #12345722)}
+[data-style=islands] .d-focus{filter:drop-shadow(0px 3px 4px #10358838)}
+html body .dock-bar button.d-hit{
+ position:absolute;inset:0 auto 0 0;padding:0;margin:0;display:flex;align-items:center;justify-content:center;
+ min-width:0;min-height:0;height:100%;border-radius:32px;border:0;box-shadow:none!important;
+ background:none!important;transition:none!important;animation:none!important;opacity:1;touch-action:none;
+ color:var(--contrast)!important;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;
+}
+/* The page owns vertical pans even if the first contact lands on a tab.
+   The custom pointer interaction only needs the horizontal axis. */
+html body nav.dock-bar,html body nav.dock-bar button.d-hit{touch-action:pan-y pinch-zoom}
+/* Keep keyboard focus and scrollIntoView clear of the floating bar.
+   The default rail occupies 73px. Taller styles need up to 98px. */
+html:has(>body>nav.dock-bar:not([hidden])){scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+html:has(>body>nav.dock-bar[data-style=stretch]:not([hidden])){scroll-padding-bottom:calc(89px + env(safe-area-inset-bottom))}
+/* A held finger can still be down when the quick menu opens. Keep the
+   Android selection handle off these controls, not off reading content. */
+#overlay .dock-actions,#overlay .dock-actions *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html body .dock-bar .d-hit:focus-visible{outline:2px solid var(--blue);outline-offset:-1px}
+.d-hit span{pointer-events:none;position:relative;white-space:nowrap;line-height:1.5;color:var(--contrast)!important;letter-spacing:0;opacity:0}
+.d-stage{position:relative;padding:14px 0 18px;text-align:center}
+.d-stage small{display:block;font-size:14px;margin-bottom:23px}
+html body .d-stage .dock-bar{height:58px}
+html body .d-presets{border-radius:18px;background:var(--page);padding:0 15px}
+html body .d-presets button{min-height:62px;width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:none!important;padding:10px 0;border-radius:0}
+.d-presets button+button{border-top:1px solid var(--line)}
+.d-presets small{display:block;font-weight:400;margin-top:2px;font-size:13px}
+.d-presets button svg{opacity:0}.d-presets button[aria-pressed=true] svg{opacity:1;color:var(--blue);stroke-width:2.5}
+.d-note{font-size:13px;color:var(--muted);margin-block:13px}
+.d-entry span>b{font-weight:530}
+@media(max-width:359px){html body nav.dock-bar{width:calc(100% - 20px);height:59px}html body .dock-bar .d-hit span{font-size:14px}}
+@media(max-height:490px){html body nav.dock-bar{height:55px;bottom:calc(6px + env(safe-area-inset-bottom))}}
+@media print{html body nav.dock-bar{display:none!important}}
+
+
+main.moving-forward{position:relative;z-index:1}
+#overlay:not([hidden])>section{animation:none!important}
+#overlay .pull-sheet{position:relative;touch-action:none;cursor:grab;padding-top:12px;user-select:none}
+#overlay .pull-sheet::before{content:"";background:var(--muted);opacity:.36;border-radius:6px;height:4px;width:35px;position:absolute;top:-7px;left:calc(50% - 17.5px)}
+#overlay .pull-sheet:active{cursor:grabbing}
+@media(min-width:760px){html[data-tone] #overlay>section{border-radius:26px}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) .q-reader .opt.picked span:first-child{animation:touch-choice .28s cubic-bezier(.16,.75,.25,1)}
+ html:not([data-still=true]) .q-reader .opt.picked>svg{animation:touch-choice .23s ease-out}
+ html:not([data-still=true]) .q-reader .opt.correct>svg{animation:touch-choice .23s ease-out}
+ @keyframes touch-choice{0%{transform:scale(.76);opacity:.45}62%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+}
+
+
+/* Editorial hierarchy for the main tabs. */
+html[data-tone=mist],html[data-tone=light]{--page:#f6f7f9;--line:#e6e8ed;--quiet:#eaedf1;--muted:#656d7b;--ink:#1c2028}
+html[data-tone=mist] body:has(main.home),html[data-tone=light] body:has(main.home){background:linear-gradient(#edf3f9 0,#f6f7f9 min(54vh,435px))!important}
+html[data-tone] .home-head{font-weight:655;letter-spacing:-.035em}
+main.home .chapter-line{display:flex;align-items:center;margin:0 0 clamp(20px,3.6dvh,35px);gap:2px}
+.chapter-text{flex:auto;min-width:0;text-align:left}
+main.home .hero .chapter-line h1{margin:4px 0 0;font-weight:625;font-size:clamp(27px,7.8vw,40px);letter-spacing:-.025em;overflow-wrap:anywhere}
+main.home .hero .chapter-line h1.long{font-size:clamp(21px,5.7vw,30px)}
+main.home .hero .day-line{margin-bottom:13px;font-size:14px}
+.chapter-art{flex:none;width:32%;max-width:152px;height:auto;overflow:visible;color:#1a457c}
+.chapter-art:has(path){align-self:center}
+.chapter-text:has(h1.long)+.chapter-art{width:23%}
+main.home .hero .primary{border-radius:17px;font-weight:580;min-height:52px}
+html[data-tone] main.home .side .metrics{padding:13px 1px;margin:6px 0}
+main.home .side .metrics>*+*{border-left:1px solid var(--line)}
+main.home .side .metrics .metric-action{padding:0;border-radius:0}
+main.home .side .metrics small{margin-top:3px}
+main.home .daily-home{margin:7px 2px 3px}
+html[data-tone] main.home .ai-entry{padding:16px 15px;gap:13px}
+main.home .meta-links{margin-top:10px}
+main.home .meta-links button{padding:10px 5px;font-weight:500}
+html[data-tone] .d-empty{margin:24px 0 14px;padding:46px 30px 30px;text-align:center}
+.d-empty>svg{color:var(--blue);margin:10px 0 8px}
+.d-empty h2{font-size:21px;margin:10px auto}
+.d-empty p{margin:0 auto 22px;font-size:15px;color:var(--muted);max-width:17em;line-height:1.6}
+.d-empty button{max-width:240px;margin-top:10px}
+.d-empty button.link{display:block;margin:10px auto 0}
+.d-section-head{display:flex;align-items:center;justify-content:space-between;margin:16px 3px 7px;color:var(--muted);font-size:15px}
+.d-section-head .link{color:var(--blue);padding:6px 0}
+html[data-tone] .d-books{background:var(--card);border-radius:18px;padding:0 12px}
+html[data-tone] .d-books .library-line{gap:0}
+.d-books .library-line+.library-line{border-top:1px solid var(--line)}
+html[data-tone] .d-books .bank-entry{outline:0;box-shadow:none!important;border:0;margin:0;padding:20px 8px;gap:12px;border-radius:0;background:transparent!important}
+html[data-tone] .d-books .bank-entry span{font-size:17px;font-weight:550}
+html[data-tone] .d-books .bank-entry small{font-size:13px;margin-top:5px}
+.d-books .bank-entry svg:first-child{color:var(--blue)}
+.d-books .round{flex-shrink:0}
+html[data-tone] .d-description{font-weight:450;font-size:14px;color:var(--muted);margin:23px 3px 0}
+.d-action{width:100%;display:flex;align-items:center;gap:13px;padding:14px 16px;border:0;border-radius:0;text-align:left;background:none;font-weight:455;line-height:1.45}
+.d-action span{flex:1}
+.d-action svg:first-child{color:var(--blue)}.d-action svg:last-child{color:var(--muted)}
+.d-action+.d-action{border-top:1px solid var(--line)}
+html[data-tone] main[data-area=复习]>.v-chips{padding-block:4px;gap:16px;margin:9px 0 16px}
+html[data-tone] main[data-area=复习]>.v-chips .v-tag{background:none!important;padding:5px 0;min-height:32px;font-size:15px;font-weight:490}
+html[data-tone] main[data-area=复习]>.transfer-row button{border-radius:14px;background:var(--card)!important}
+html[data-tone] main[data-area=复习]>.d-filters{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 0 8px}
+html[data-tone] .d-filters button{white-space:nowrap;flex:none;padding:8px 13px;font-size:14px}
+html[data-tone] .d-filters button.on{background:var(--accent)!important;color:white!important}
+@media(max-width:359px){main.home .meta-links button{font-size:13px}.chapter-art{width:28%}html[data-tone] main[data-area=复习]>.v-chips{gap:10px}}
+@media(max-height:730px){main.home .hero{padding-block:11px 9px}.chapter-art{max-height:86px}main.home .hero .day-line{margin-bottom:6px}main.home .hero progress{margin-bottom:14px}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) .d-book{animation:leaf-arrival .55s cubic-bezier(.17,.8,.23,1) backwards;transform-origin:50% 70%}
+ html:not([data-still=true]) .d-book:nth-of-type(2){animation-delay:45ms}
+ html:not([data-still=true]) .d-book:nth-of-type(3){animation-delay:90ms}
+ @keyframes leaf-arrival{from{transform:translateY(-9px) rotate(-3deg);opacity:.5}to{transform:none;opacity:1}}
+}
+

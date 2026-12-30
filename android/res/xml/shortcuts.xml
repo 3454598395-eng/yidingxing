@@ -1,0 +1,14 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+<shortcut android:shortcutId="find" android:shortcutShortLabel="@string/shortcut_find" android:icon="@mipmap/ic_launcher">
+  <intent android:action="app.weber.ydx.preview.find" android:targetPackage="app.weber.ydx.preview" android:targetClass="app.weber.ydx.preview.Main"/>
+</shortcut>
+<shortcut android:shortcutId="resume" android:shortcutShortLabel="@string/shortcut_resume" android:icon="@mipmap/ic_launcher">
+  <intent android:action="app.weber.ydx.preview.resume" android:targetPackage="app.weber.ydx.preview" android:targetClass="app.weber.ydx.preview.Main"/>
+</shortcut>
+<shortcut android:shortcutId="cards" android:shortcutShortLabel="@string/shortcut_cards" android:icon="@mipmap/ic_launcher">
+  <intent android:action="app.weber.ydx.preview.cards" android:targetPackage="app.weber.ydx.preview" android:targetClass="app.weber.ydx.preview.Main"/>
+</shortcut>
+<shortcut android:shortcutId="review" android:shortcutShortLabel="@string/shortcut_review" android:icon="@mipmap/ic_launcher">
+  <intent android:action="app.weber.ydx.preview.review" android:targetPackage="app.weber.ydx.preview" android:targetClass="app.weber.ydx.preview.Main"/>
+</shortcut>
+</shortcuts>

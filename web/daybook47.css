@@ -1,0 +1,117 @@
+/* 4.7 • One task, one row. Dates and actions remain legible without color. */
+html[data-tone] body main.edition .campus42{
+ --soft47:#e4f3ec;--pine47:#19614f;--ink47:#524089;--lilac47:#efecfb;--tea47:#824710;--sand47:#fff1dc;
+ --note47:#565f6b;--faint47:#798291;
+}
+html[data-tone=dark] body main.edition .campus42{
+ --soft47:#243c35;--pine47:#a2debc;--ink47:#dfd1ff;--lilac47:#37304f;--tea47:#ffdb9e;--sand47:#493628;
+ --note47:#bfc8d5;--faint47:#b3becc;
+}
+html[data-tone] body main.edition .campus42 button.glance47{
+ width:100%;background:var(--soft47);color:var(--pine47);display:flex;gap:12px;justify-content:flex-start;padding:11px 13px;
+ border-radius:15px;margin:7px 0 14px;text-align:left;line-height:1.32;
+}
+.glance47 .pinTime47{font-variant-numeric:tabular-nums;min-width:50px;border-right:1px solid #809c8b55;padding-right:10px;flex:none}
+.glance47 .here47{flex:1;min-width:0;overflow-wrap:anywhere}
+html[data-tone] body main.edition .campus42 .glance47 :is(b,small){display:block;color:inherit;font-size:13px;line-height:1.38;margin:0}
+html[data-tone] body main.edition .campus42 .glance47 b{font-size:15px;font-weight:650}
+.glance47 svg{flex:none}
+html[data-tone] body main.edition .campus42 .grid43 button.tile43.now47{box-shadow:inset 0 0 0 2px var(--pine47)}
+html[data-tone] body main.edition .campus42 .grid43 button .start47{display:block;font-weight:690;font-size:12px;color:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-tone] body main.edition .campus42 .grid43.full47 .tile43 .start47{
+ font-size:clamp(10px,2.65vw,12px);margin-inline:-2px;letter-spacing:-.2px;opacity:.86;text-align:center
+}
+html[data-tone] body main.edition .campus42 .task42 .count47 strong span{display:inline-block;white-space:nowrap}
+html[data-tone] body #msg:has(.undo47.above47){top:calc(env(safe-area-inset-top) + 18px);bottom:auto}
+html[data-tone] body main.edition .campus42 .mixed47{color:var(--note47);display:block;font-size:12px;line-height:1.5;margin-block:3px}
+html[data-tone] body main.edition .campus42 .totals47{gap:0;margin:13px 0 12px;border-radius:18px;background:var(--panel41);padding:4px}
+html[data-tone] body main.edition .campus42 .totals47 button.paper42{display:flex;flex-direction:column;gap:2px;padding:8px 2px;background:none;position:relative;line-height:1.2;min-height:64px;width:100%}
+html[data-tone] body main.edition .campus42 .totals47 button+button:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--edge42)}
+html[data-tone] body main.edition .campus42 .totals47 button small{color:var(--note47);font-size:13px}
+html[data-tone] body main.edition .campus42 .totals47 button b{color:var(--ink47);font-weight:650;font-size:21px}
+html[data-tone] body main.edition .campus42 .totals47 button:active{background:var(--lilac47)}
+html[data-tone] body main.edition .campus42 .date47{font-size:14px;font-weight:600;color:var(--note47);margin:17px 4px 7px}
+html[data-tone] body main.edition .campus42 .task42{
+ --accent47:var(--ink47);--surface47:var(--panel41);--sub47:var(--note47);
+ display:flex;align-items:center;background:var(--surface47);color:var(--ink);margin:7px 0;padding:0 2px;border-radius:17px;gap:0;
+}
+html[data-tone] body main.edition .campus42 .task42.front47{--surface47:var(--lilac47);--sub47:var(--ink47)}
+html[data-tone] body main.edition .campus42 .task42.hot47{--accent47:var(--tea47)}
+html[data-tone] body main.edition .campus42 .task42.hot47.front47:not(.live47){--surface47:var(--sand47);--sub47:var(--tea47)}
+html[data-tone] body main.edition .campus42 .task42.live47{--surface47:var(--soft47);--accent47:var(--pine47);--sub47:var(--pine47)}
+html[data-tone] body main.edition .campus42 .task42 button.line42{
+ flex:1;min-width:0;width:auto;display:flex;align-items:center;justify-content:space-between;gap:9px;
+ padding:14px 13px 14px 2px;margin:0;border-radius:15px;text-align:start;min-height:80px;background:transparent;color:inherit;
+ white-space:normal;overflow-wrap:anywhere;line-height:1.36;
+}
+html[data-tone] body main.edition .campus42 .task42 button.line42:first-child{padding-left:15px}
+html[data-tone] body main.edition .campus42 .task42 button.tick42{width:44px;min-width:44px;min-height:52px;padding:7px 0;color:var(--accent47);border-radius:15px}
+html[data-tone] body main.edition .campus42 .task42 .tick42 span{
+ display:grid;place-content:center;width:22px;height:22px;border:1.8px solid currentColor;border-radius:50%;font:650 15px/1 system-ui;
+}
+html[data-tone] body main.edition .campus42 .task42 .tick42.marked span{background:var(--accent47);border-color:transparent;color:var(--panel41)}
+html[data-tone] body main.edition .campus42 .task42 .body47{min-width:0;flex:1}
+html[data-tone] body main.edition .campus42 .task42 button.line42 b{font-size:16px;font-weight:630;color:inherit;margin:4px 0;display:block;line-height:1.35}
+html[data-tone] body main.edition .campus42 .task42.front47 button.line42 b{font-size:17px}
+html[data-tone] body main.edition .campus42 .task42 button.line42 small,
+html[data-tone] body main.edition .campus42 .task42 .time47{display:block;color:var(--sub47);font-size:13px;font-weight:460;line-height:1.42;margin:0}
+html[data-tone] body main.edition .campus42 .task42 .time47{font-variant-numeric:tabular-nums}
+html[data-tone] body main.edition .campus42 .line42 .right47{max-width:32%;display:grid;justify-items:end;gap:4px;font-size:13px;color:var(--accent47);text-align:end}
+html[data-tone] body main.edition .campus42 .task42 button.line42 .count47 strong{max-width:none;padding:0;background:none;font-size:18px;color:inherit;line-height:1.28;font-weight:680;text-align:end}
+html[data-tone] body main.edition .campus42 .task42.over47 .line42{color:var(--note47)}
+html[data-tone] body main.edition .campus42 .task42 .count47+.state47{font-size:12px}
+html[data-tone] body main.edition .campus42 :is(.task42,.totals47) button:focus-visible,
+html[data-tone] body main.edition .campus42 button.glance47:focus-visible{outline:2px solid var(--hue42);outline-offset:-2px}
+.dateInfo47{background:var(--panel41);border-radius:16px;margin:14px 0;padding:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.dateInfo47 b,.dateInfo47 small{display:block;color:var(--ink);margin:3px 0}
+html body #msg:has(.undo47){padding:1px 6px 1px 16px;pointer-events:auto;display:flex;gap:6px;align-items:center;justify-content:space-between;max-width:calc(100vw - 28px);white-space:normal;text-align:start}
+html body #msg button.undo47{color:inherit;background:none;border-radius:18px;padding:0 9px;display:inline-block;min-width:52px;min-height:44px;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
+@media(max-width:365px){
+ html[data-tone] body main.edition .campus42 .task42 button.line42{padding-right:9px;gap:5px}
+ html[data-tone] body main.edition .campus42 .task42 button.line42 .count47 strong{font-size:15px}
+ html[data-tone] body main.edition .campus42 .task42 button.line42 b{font-size:15px}
+ html[data-tone] body main.edition .campus42 .task42 button.line42 small,html[data-tone] body main.edition .campus42 .task42 .time47{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-tone] body main.edition .campus42 .tick42 span{transition:transform .18s cubic-bezier(.2,.8,.3,1)}
+ html[data-tone] body main.edition .campus42 .tick42:active span{transform:scale(.88)}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-tone] body main.edition .campus42 button.c42btn{transition:none;animation:none;transform:none}
+}
+
+/* Every target keeps its full hit area. On a narrow week, place Sat/Sun
+   on their own line. The DOM order, controls and calendar dates stay intact. */
+html[data-tone] body main.edition .campus42 .grid43 .weekTime47{display:none}
+.campus42 .week42.paper43{container-type:inline-size}
+@container (max-width:400px){
+ .campus42 .grid43.full47{grid-template-columns:clamp(32px,9vw,46px) repeat(5,minmax(0,1fr))}
+ .campus42 .grid43.full47 .weekend47{grid-row:calc(var(--rows47) + var(--row47,1))!important}
+ .campus42 .grid43.full47 .d6{grid-column:1/4}
+ .campus42 .grid43.full47 .d7{grid-column:4/7}
+ .campus42 .grid43.full47 .weekend47.cell43:empty{display:none}
+ .campus42 .grid43.full47 .weekday43.weekend47{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;margin-top:7px}
+ html[data-tone] body main.edition .campus42 .grid43 .weekend47 .tile43{padding:8px;gap:2px}
+ html[data-tone] body main.edition .campus42 .grid43 .weekend47 .weekTime47{display:block;font-size:12px;line-height:1.4;opacity:1;white-space:nowrap}
+ html[data-tone] body main.edition .campus42 .grid43.full47 .weekend47 .tile43 .start47{display:none}
+}
+@media(max-width:450px){
+ .campus42 .grid43.full47{column-gap:2px}
+}
+
+.campus42 .voice47{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+html[data-tone] body main.edition .campus42 .grid43 .bell43 small,
+html[data-tone] body main.edition .campus42 .grid43 .tile43 small{font-size:max(11px,.69rem)}
+@media(prefers-contrast:more){
+ html[data-tone] body main.edition .campus42 :is(.task42,button.glance47,.grid43 button.tile43){outline:1px solid currentColor;outline-offset:-1px}
+ html[data-tone] body main.edition .campus42 .grid43 .tile43 small{opacity:1}
+}
+@media(prefers-reduced-transparency:reduce){
+ html body #msg:has(.undo47){background:#252530;color:white;backdrop-filter:none}
+}
+
+/* Keep the original status in flow so that marking a task never shifts the list. */
+html[data-tone] body main.edition .campus42.study>.syncrow>small{position:relative;flex:1;min-width:0;min-height:44px;display:flex;align-items:center}
+html[data-tone] body main.edition .campus42.study>.syncrow>small:has(.undoNotice47)>:not(.undoNotice47){visibility:hidden}
+html[data-tone] body main.edition .campus42 .undoNotice47{position:absolute;inset:0 auto 0 0;display:inline-flex;align-items:center;gap:4px;font-size:13px;line-height:1.25;font-weight:520;color:var(--pine47);background:var(--soft47);border-radius:18px;padding-left:10px;max-width:100%;white-space:nowrap}
+html[data-tone] body main.edition .campus42 .undoNotice47 button.undo47{background:transparent;min-width:51px;min-height:44px;flex:none;color:inherit;font-size:13px;font-weight:650;padding:0 8px;text-decoration:underline;text-underline-offset:3px}

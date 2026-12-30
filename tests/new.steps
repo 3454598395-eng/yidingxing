@@ -1,0 +1,64 @@
+// Independent fixture. No real network or device secrets.
+window.mem=null,db={transaction:()=>({objectStore:()=>({put:data=>{window.mem=JSON.stringify(data)}})})},clearTimeout(timer),$('msg').textContent='',window.confirm=()=>true,void 0
+window.el=s=>document.querySelector(s),window.tap=s=>{let x=el(s);if(!x)throw Error(s);x.click()},window.assert=(ok,why)=>{if(!ok)throw Error(why)},window.fits=()=>{document.getAnimations().forEach(a=>a.finish());assert(document.documentElement.scrollWidth<=innerWidth+1,'横向溢出 '+page);let x=el('[role=dialog]');if(x)assert(x.scrollWidth<=x.clientWidth+1,'弹窗溢出 '+x.getAttribute('aria-label'))},void 0
+Opening.play(true,true),fits()
+@24-开屏
+Opening.close(),assert(!C.graded(C.make({stem:'单位',kind:'blank',ans:'mg'}),'Mg')&&C.graded(C.make({stem:'填两项',kind:'blank',ans:'甲；乙'}),'甲\n乙'),'大小写或多空')
+window.packet=C.parseText('1-2题共用病例\n时间记录\n1. 问题一\nA. 甲 B. 乙\n答案：A\n解析：A项正确，B项错误。\n补充资料：更多记录。\n2. 问题二\nA. 一 B. 二\n答案：B\n解析：二\n3. 问题三\nA. 一 B. 二\n答案：B\n解析：第三题'),assert(packet.length===3&&Flow.packets(packet).length===2&&Flow.assemble(packet,true,1,true)[0]===packet[2],'组卷拆题')
+packet[0].flagReview=true,assert(!valid(packet[0])&&Flow.assemble(packet,false,0,true).length===1,'争议题或残组计分'),delete packet[0].flagReview,assert(Flow.explain(packet[0],{order:[1,0]}).startsWith('B项正确，A项错误'),'解析字母映射')
+pending={rows:packet},add('共用材料'),manageBank(0),$('bankFolder').value='大三/基础',renameBank(0),assert(el('.folder .folder'),'多级文件夹'),Flow.find(),$('omni').value='问题二',Flow.results(),assert($('hits').innerText.includes('问题二'),'全局搜索'),dismiss()
+pending=C.dedupe(Documents.parseJSON(fixture)),add(fixture.name),Flow.mix(),el('.mix-bank').checked=true,Flow.mixed(true),Study.launch(),assert(session.rows.length===7,'跨库考试'),state=JSON.parse(mem),assert(resumeExam()&&session.rows.length===7,'跨库恢复'),finish(),render('首页'),start('背题',2),Flow.options(),$('flow-theme').value='dark',$('flow-line').value='room',Flow.savePrefs(),fits()
+@25-夜读
+Flow.options(),$('flow-theme').value='mist',$('flow-line').value='auto',Flow.savePrefs(),render('首页')
+'PASS 0.5 · 判分、病例整组、解析映射、全局搜索、文件夹、跨科考试、夜读与开屏'
+Object.defineProperty(document,'hidden',{value:false,configurable:true}),void 0
+pending={rows:Array.from({length:7},(_,i)=>C.make({stem:'第 '+(i+1)+' 组记录从 8 时到 9 时，间隔多久？',opts:['30 分钟','60 分钟'],ans:i===0?'A':'',exp:i===0?'待核实':''},i))},add('病例阅读 · 时间与记录'),render('整理中心'),fits(),Lab.books(),$('refText').value='记录从 8 时到 9 时，共间隔六十分钟。',$('refTitle').value='计时讲义',Lab.addBook(),void 0
+~0.12
+dismiss(),assert(b.references.length===1&&Lab.sources(Q[1])[0].loc.includes('第 1 段'),'来源拆分')
+state.model='study',state.otherModel='review',state.url='https://demo.invalid/v1/chat/completions',key='private-fake',window.net=[],window.failOnce=true,window.mockData=(id)=>({id,answer:'B',explanation:'1 小时等于 60 分钟。',uncertain:false,topic:'时间换算',source:1,quote:'共间隔六十分钟'}),window.fetch=async(u,opt)=>{const obj=JSON.parse(opt.body),rows=JSON.parse(obj.messages.at(-1).content.split('\n').pop());net.push([obj.model,rows]);if(net.length===3&&failOnce){failOnce=false;return {ok:false,status:503}}return {ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(rows.map(q=>mockData(q.id)).reverse())}}]})}},void 0
+Lab.setup(),$('taskQuery').value='第 3 组',assert(Lab.estimate()?.pending.length===1,'按关键词筛选'),$('taskQuery').value='',$('dual').checked=true,$('taskChunk').value='3',Lab.estimate(),fits()
+@27-批量设置
+Lab.preview(),Lab.run(),void 0
+~0.4
+JSON.stringify({status:b.task,requests:net.length})
+assert(b.task?.failed.length===3&&b.task.done===3&&!Q[1].ans&&drafts[Q[1].id].ans==='B','保留首批或中断 '+$('msg').textContent),Lab.resume(true),Lab.run(),void 0
+~0.36
+assert(!b.task.failed.length&&b.task.done===6&&net.length===5&&!net[0][1][0].answer,'重试与独立作答 '+$('msg').textContent),fits()
+@28-整理进度
+Lab.compare(),assert(document.querySelectorAll('.verifiedDraft').length===6,'对照页'),fits()
+@33-对照采纳
+dismiss()
+Lab.setup('audit'),$('dual').checked=true,Lab.preview(),Lab.run(),void 0
+~0.3
+assert(Q[0].audit?.issue.includes('原答案')&&Q[0].ans==='A'&&!valid(Q[0])&&Q[0].audit.proposals[0].citation.quote==='共间隔六十分钟','争议与教材引用'),checkQuestion(0),fits()
+@29-教材复核
+Lab.useProposal(0),assert($('ans').value==='B'&&Q[0].ans==='A','填入不改原答案'),$('exp').value='六十分钟',AIReview.edit(),applyDraft(),assert(Q[0].ans==='B'&&Q[0].versions[0].ans==='A'&&valid(Q[0]),'答案版本'),Lab.restore(Q[0].id,0),assert(!valid(Q[0])&&Q[0].ans==='A','恢复答案并停计')
+window.falseRef=mockData(Q[1].id),falseRef.quote='一段书中不存在的文字',assert(Lab.assess(Q[1],[[falseRef]],{sources:Lab.sources(Q[1])}).issue.includes('原文'),'伪引文'),assert(Lab.assess(Q[1],[[mockData(Q[1].id)],[{...mockData(Q[1].id),answer:'A'}]],{sources:Lab.sources(Q[1])}).issue.includes('不一致'),'分歧')
+window.bak06=backupText(),assert(!bak06.includes('private-fake')&&!bak06.includes('references')&&!bak06.includes('pendingAI')&&YdxBackup.parse(bak06).banks.at(-1).rows[0].versions.length===2,'备份隔离')
+render('整理中心'),Lab.compare(),tap('.verifiedDraft'),Lab.take(),assert(Q[1].ans==='B'&&Q[1].versions.length===1&&!Q[2].ans&&!drafts[Q[1].id]&&drafts[Q[2].id].ans==='B'&&Q[0].flagReview,'仅勾选题采纳与争议隔离')
+'PASS 0.6 · 两模型模拟、教材片段与伪引文、失败批次重试、答题争议、修改历史与备份隔离'
+choose(0),Pace.open(),$('deadline').value=C.day(C.after(Date.now(),5)),$('goal').value='12',Pace.apply(false),assert(Pace.plan().dates===5,'考期'),start('定位',0),Pace.belief(2),pick(Q[0].ans),submit(),assert(Q[0].r.ok&&due(Q[0])&&Q[0].belief===2,'蒙对也需巩固'),render('我的'),fits()
+@30-学习日历
+render('复习'),fits(),Booklet.open(),Booklet.show(),assert(!el('.paperview').innerText.includes('A项正确')&&!el('.paperview').innerText.includes('参考答案'),'泄漏解析'),dismiss(),Booklet.open(),$('paperKind').value='key',Booklet.show(),assert(el('.paperview').innerText.includes('A项正确'),'答案不完整'),dismiss()
+Coach.request(Q),Coach.read('一、核心要点\n二、易混点'),Coach.accept(),assert(b.guide.includes('易混点'),'保存提纲'),Coach.variants(Q[0]),Coach.read(JSON.stringify([{stem:'新题 8 时到 10 时相隔多少分钟？',kind:'single',opts:['120','90'],ans:'A',exp:'两小时等于 120 分钟'}])),Coach.accept(),assert(Q[0].synthetic&&!valid(Q[0])&&Q[0].flagReview,'变式题隔离')
+choose(0),fits(),Pace.open(),fits()
+@31-复习计划
+dismiss(),render('首页'),fits()
+@32-新首页
+'PASS 0.7 · 复习计划、答题信心、学习日历、试卷题解隔离、AI 提纲与变式题隔离'
+pending={rows:Array.from({length:230},(_,i)=>C.make({n:i+1,stem:'分页 '+(i+1),opts:['一','二'],ans:'B',exp:'示例'}))},add('长题库'),start(),cards(),assert(document.querySelectorAll('.cards button').length===100,'答题卡分页'),cards(200),assert(el('.cards button').textContent==='201','答题卡题号'),tap('.cards button'),assert(idx===200,'答题卡跳转'),finish(),assert(document.querySelectorAll('#resultPages details').length===30,'交卷分页'),resultPage(210),assert(document.querySelectorAll('#resultPages details').length===20&&$('resultPages').innerText.includes('分页 211'),'交卷尾页')
+'PASS 0.9 · 答题卡分段、交卷回顾分页、限定范围、对照选择与争议题保护'
+render('首页'),start(),window.press=k=>document.body.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true})),press('b'),assert(session.res[0].v==='B','键盘作答'),press('Enter'),assert(session.res[0].done,'键盘提交'),press('ArrowRight'),assert(idx===1,'键盘切题'),cards(),press('ArrowLeft'),assert(idx===1,'浮层时忽略键盘切题'),dismiss(),finish()
+window.mockSaved={},window.YdxAndroid={remember:(op,url,token)=>{if(op==='delete'){mockSaved={};return 'ok'}if(op==='save'){mockSaved={[url]:token};return 'ok'}return mockSaved[url]||''}},state.keepKey=false,render('设置'),$('rememberKey').checked=true,Native.credentials('https://demo.invalid/v1','simulated-only').then(x=>window.testToken=x),void 0
+~0.12
+assert(window.testToken==='simulated-only'&&state.keepKey&&!backupText().includes('simulated-only')&&YdxAndroid.remember('read','https://wrong.invalid')==='','模拟密钥隔离'),$('rememberKey').checked=false,Native.credentials('https://demo.invalid/v1',''),void 0
+~0.1
+assert(!state.keepKey&&!Object.keys(mockSaved).length,'关闭保存并清除')
+'PASS 1.0 · 外接键盘、弹窗保护、模拟本地密钥的选用及清除'
+window.sampleDocs=[C.make({stem:'甲组的时间？',opts:['10 分钟','20 分钟'],ans:'A',exp:'第一行\n第二行'}),C.make({stem:'选两个选项',opts:['红','黄','蓝'],kind:'multi',ans:'AC',exp:'复选解析'}),C.make({stem:'判断示例',kind:'tf',ans:'B',exp:'错误'}),C.make({stem:'填入单位 ____',kind:'blank',ans:'mg'}),C.make({stem:'写出理由',kind:'short',ans:'要点一\n要点二',exp:'解析一\n解析二'})],window.docFile=(list,kind)=>new File([Booklet.docx(Booklet.compose(list,kind,'自测卷'))],kind+'.docx'),window.docCheck=null,window.d1=docFile(sampleDocs,'exam'),window.d2=docFile(sampleDocs,'key'),window.d3=docFile([...sampleDocs].reverse(),'key'),Promise.all([Documents.read(d1),Documents.read(d2,true),Documents.read(d3,true)]).then(x=>window.docCheck=x).catch(e=>{window.docErr=e.message}),void 0
+~0.32
+assert(docCheck?.[0].rows.length===5&&!docCheck[0].rows.some(x=>x.ans||x.exp)&&docCheck[0].paper===docCheck[1].paper&&docCheck[1].paper!==docCheck[2].paper,'卷号匹配或空白卷隔离 '+window.docErr),assert(C.mergeKey(docCheck[0].rows,docCheck[1].text)===5&&docCheck[0].rows.every((q,i)=>['ans','kind','stem','exp'].every(k=>q[k]===sampleDocs[i][k])),'五题型双卷往返 '+JSON.stringify(docCheck[0].rows.map(q=>[q.kind,q.ans,q.exp])))
+render('导入'),Object.defineProperty($('file'),'files',{value:[d1]}),Object.defineProperty($('af'),'files',{value:[d3]}),window.warnDoc='',preview().catch(e=>window.warnDoc=e.message),void 0
+~0.25
+assert(warnDoc.includes('卷号不同'),'混入错卷未阻止 '+warnDoc)
+'PASS 1.0 · Word 题目卷与答案卷往返，五题型、跨行解析、大小写和不同卷号拦截'

@@ -1,0 +1,60 @@
+Opening.close(),void 0
+// Offline integration tests. The mock network layer is installed before any request.
+window.mem=null,db={transaction:()=>({objectStore:()=>({put:data=>{window.mem=JSON.stringify(data)}})})},clearTimeout(timer),$('msg').textContent=''
+window.el=s=>document.querySelector(s),window.tap=s=>{let x=el(s);if(!x)throw Error(s);x.click()},window.assert=(ok,why)=>{if(!ok)throw Error(why)},window.fits=()=>{document.getAnimations().forEach(a=>a.finish());assert(document.documentElement.scrollWidth<=innerWidth+1,'横向溢出 '+page);let x=el('[role=dialog]');if(x)assert(x.scrollWidth<=x.clientWidth+1,'弹窗溢出 '+x.getAttribute('aria-label'))},window.confirm=()=>true,void 0
+window.calls=[],window.testMode='stop',window.response=t=>({ok:true,json:async()=>({choices:[{message:{content:t}}]})}),void 0
+window.fetch=async(url,params)=>{assert(new URL(url).hostname==='demo.invalid','地址');const msg=JSON.parse(params.body).messages.at(-1).content;if(Array.isArray(msg)){assert(msg[1].image_url.url.startsWith('data:image/jpeg;'),'图片');return response('1. 练习题？\nA. 甲 B. 乙')}const data=JSON.parse(msg.split('\n').pop());if(!Array.isArray(data))return response('测试回复'+data.此前对话.length);calls.push(data);if(testMode==='stop'&&calls.length===2){Model.stop();throw Error('stop')}let result=data.map(item=>({id:item.id,answer:'B',explanation:'模拟解析 '+item.题干,uncertain:false})).reverse();if(testMode==='bad'){result[0].uncertain=true;result[1].id=result[2].id}return response(JSON.stringify(result))},void 0
+state={i:0,banks:[{name:'资料整理测试',rows:Array.from({length:13},(_,i)=>C.make({stem:'测试题 '+(i+1),opts:['甲','乙']},i))}],log:[],url:'https://demo.invalid/v1/chat/completions',model:'mock'},key='mock-private',render('AI 核对'),AIReview.bulk(),fits()
+@19-批量整理
+AIReview.process(),void 0
+~0.15
+assert(calls.length===2&&Object.keys(drafts).length===5&&Q.every(x=>!x.ans),'模拟停止或误写 '+$('overlay').innerText),assert(!mem.includes('mock-private')&&!backupText().includes('模拟解析'),'秘钥与草稿不进备份')
+state=JSON.parse(mem),drafts={},AIReview.resume(),render('AI 核对'),assert(Object.keys(drafts).length===5,'重载后丢失草稿'),AIReview.bulk(),assert(+$('jobSize').value===8,'重复计费风险'),window.testMode='bad',AIReview.process(),void 0
+~0.15
+assert(calls.length===4&&Object.keys(drafts).length===7&&drafts[Q[5].id].exp==='模拟解析 测试题 6','过滤不确定、重复 ID 或错配失败 '+Object.keys(drafts).length)
+window.testMode='ok',AIReview.bulk(),AIReview.process(),void 0
+~0.15
+assert(Object.keys(drafts).length===13&&calls.length===6,'续批次失败'),AIReview.first(),applyDraft(),assert(Q[0].ans==='B'&&Q[0].verified&&!Q[1].ans&&!JSON.parse(mem).pendingAI[Q[0].id],'确认采纳错误'),AIReview.drop(),assert(!drafts[Q[1].id]&&!Q[1].ans,'丢弃错误')
+'PASS · 13 题分批中止、重载草稿、按 ID 反序配对、重复与不确定拦截、续批、逐题写入、草稿丢弃和隔离'
+Revise.open(),$('revStem').value='修正后的题目',$('revAns').value='A',$('revExp').value='校对完毕',fits(),Revise.commit(),assert(Q[1].stem==='修正后的题目'&&Q[1].verified,'修正原题')
+start('定位',1),Revise.open(),Revise.restore(),assert(Q[1].stem==='测试题 2'&&!Q[1].ans,'撤销修正'),render('首页')
+window.sourceQ={kind:'single',stem:'选哪一个？',opts:['甲','乙'],ans:'A',exp:'解析'},window.repaired=Repair.prepare([sourceQ],'选哪一个？甲 乙')[0],assert(!valid(repaired)&&repaired.flagReview&&!repaired.problem,'需确认后才能计分'),assert(Repair.prepare([sourceQ],'选哪一个？乙')[0].problem,'凭空添加的选项应拦截')
+pending={rows:[repaired]},add('重构'),render('AI 核对'),applyDraft(),assert(valid(repaired),'重构确认')
+'PASS · 修正并撤销，原文对照、重构题先核对再计分'
+pending={rows:[C.make({stem:'计算 $x^2+1$ 的值',opts:['甲','乙','丙'],ans:'A',exp:'说明'}),C.make({stem:'请选择两项',opts:['甲','乙','丙','丁'],ans:'AC',exp:'说明'}),C.make({stem:'判断题',kind:'tf',ans:'错误',exp:'说明'}),C.make({stem:'简答题',kind:'short',ans:'简短要点',exp:'说明'})]},add('测试 · 练习与考试'),Study.config(),$('ex-minutes').value='45',$('mix').checked=true,$('ex-multi').value='3.5',fits()
+@20-模拟考试
+Study.launch(),assert(!!el('.katex')&&session.options.minutes===45&&session.rows.length===3,'公式或计时 '+$('msg').textContent)
+window.chooseRight=()=>{const q=session.rows[idx],r=session.res[idx];for(const c of Study.letters(r,q.ans))tap('.opt:nth-child('+(C.ABC.indexOf(c)+1)+')');assert([...r.v].sort().join('')===q.ans,'重排答案错误')},chooseRight(),jump(1),chooseRight(),window.order=JSON.stringify(session.res.map(r=>r.order)),state=JSON.parse(mem),assert(resumeExam()&&idx===1&&JSON.stringify(session.res.map(r=>r.order))===order,'考试未恢复')
+jump(2),assert(!session.res[2].order,'判断题乱序'),finish(),assert(Study.score().join()==='4.5,5.5'&&state.log.length===3&&Q[1].ans==='AC'&&!state.exam,'交卷分值 '+Study.score().join()),fits()
+@21-考试得分
+start('定位',3),session.res[idx].v='尝试',submit(),assert(!session.res[idx].done&&$('overlay').innerText.includes('对照参考答案'),'提前计分'),submit(true),assert(Q[3].r.ok&&state.log.length===4,'简答自评')
+Tutor.open(),Tutor.send(),void 0
+~0.12
+$('follow').value='再说一遍',Tutor.send(),void 0
+~0.12
+assert($('messages').innerText.includes('测试回复1'),'对话历史'),Tutor.note(),assert(Q[3].note.includes('再说一遍'),'笔记联动'),dismiss(),Ink.open(),fits()
+window.canvas=$('ink'),window.point=(x,y)=>({pointerId:2,clientX:canvas.getBoundingClientRect().left+x,clientY:canvas.getBoundingClientRect().top+y}),canvas.onpointerdown(point(15,15)),canvas.onpointermove(point(140,40)),canvas.onpointerup(point(140,40)),Ink.choose(1),canvas.onpointerdown(point(20,50)),canvas.onpointerup(point(20,50)),Ink.undo(),Ink.commit(),assert(Q[3].ink.length===1&&Q[3].ink[0].points.length===2,'手写笔迹或撤销')
+render('复习'),filter='笔记',$('search').value='再说',practiceSelected(),assert(session.rows.length===1&&session.rows[0]===Q[3],'复习筛选'),render('首页'),start('背题'),jump(1),render('首页'),assert(b.studyPos===1&&state.log.length===4,'背题污染成绩')
+'PASS · 离线公式、乱序练习、模拟考试恢复、分值和未答判错、简答自评、连续追问与笔记、手写与撤销、筛选练习、背题存档'
+window.snap=backupText(),window.restored=YdxBackup.parse(snap),assert(restored.banks.at(-1).rows[3].ink[0].points.length===2,'批注丢失'),window.m=Transfer.combine(state,restored),assert(m.events===0&&m.added===0&&m.log.length===4&&m.banks.at(-1).rows[3].ink.length===1,'重复记录')
+restored.banks.at(-1).rows[0].ans='B',window.a1=Transfer.combine(state,restored),window.a2=Transfer.combine(a1,restored),assert(a1.conflicts===1&&a1.banks.at(-1).rows[0].ans==='A'&&a2.updated===0&&a2.events===0&&!Q[0].note,'预览修改原数据或重复合并')
+window.put=[],window.fetch=async(u,c)=>{put.push(c);return {ok:true,headers:{get:()=>null},text:async()=>snap}},window.profile04={url:'https://demo.invalid/test.json',token:'local'},window.davDone=false,Transfer.requestDav(profile04,true,snap).then(()=>Transfer.requestDav(profile04,false)).then(raw=>davDone=raw===snap),void 0
+~0.15
+assert(davDone&&put[0].method==='PUT'&&put[0].body===snap&&put[1].method==='GET','模拟 WebDAV')
+'PASS · 备份恢复、合并去重、笔迹和练习记录幂等、答案冲突保留、WebDAV 模拟上传与读取'
+render('设置'),fits(),Transfer.dav(),fits(),Transfer.pair(),fits(),dismiss(),render('导入'),Scan.open(),fits()
+@22-扫描试卷
+window.fakeFile=new File([Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='),c=>c.charCodeAt(0))],'input.png',{type:'image/png'}),Object.defineProperty($('scanFile'),'files',{value:[fakeFile]}),Scan.change(),window.receivedImage=false,window.fetch=async(u,opt)=>{receivedImage=JSON.parse(opt.body).messages.at(-1).content[1].image_url.url;return response('1. 示例题？\nA. 甲 B. 乙')},Scan.process(),void 0
+~0.4
+window.preview04=new Image(),preview04.src=receivedImage,void 0
+~0.12
+assert(preview04.naturalWidth===1,'编码无效')
+assert(/^data:image\/(?:png|jpeg);base64,/.test(receivedImage)&&$('scanResult').value.includes('示例题'),'扫描 '+$('scanStatus').innerText),Scan.insert(),assert($('raw').value.includes('示例题'),'未插入')
+'PASS · 扫描图片读取、本地转码、模拟视觉识别及插入原文'
+dismiss(),render('复习'),fits()
+@23-复习日程
+window.slice04=YdxBackup.parse(YdxBackup.serialize(state.i,new Set([3]),'笔记')),assert(slice04.log.length===1&&slice04.banks[0].rows.length===1&&slice04.banks[0].rows[0].ink.length,'按筛选导出')
+render('题库'),Archive.take(state.i),assert(!state.log.length&&state.archive.length===1&&!backupText().includes('简短要点'),'最近移除隔离'),Archive.undo(0),assert(state.log.length===4&&!state.archive,'还原')
+pending={rows:[C.make({stem:'请选择两项',kind:'multi',opts:['甲','乙','丙','丁']})]},add('本机匹配测试'),render('AI 核对'),AIReview.bulk(),AIReview.matchLocal(),assert(drafts[Q[0].id]?.ans==='AC'&&drafts[Q[0].id].source==='本机同题'&&!Q[0].ans,'本机匹配'),applyDraft(),assert(Q[0].ans==='AC'&&Q[0].source==='本机同题','确认匹配')
+'PASS · 筛选导出、最近移除与还原、本机同题生成草稿'
+'PASS · '+innerWidth+' × '+innerHeight+' 新增功能集成测试'

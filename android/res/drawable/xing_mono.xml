@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="600" android:viewportHeight="600">
+    <!-- One cut-paper silhouette. Fold, ribbon and eyes read as negative space. -->
+    <group android:translateX="130" android:translateY="123">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M247,41 Q248,37 249,44 L267,213 Q268,219 260,221 L93,277 Q86,280 89,270 L115,178 L204,119 L219,119 Z
+            M180,152 C178,132 198,130 200,151 L202,164 C204,183 184,186 182,166 Z
+            M214,147 C212,127 232,125 234,146 L236,159 C238,178 218,181 216,161 Z"/>
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M145,104 L235,27 Q244,20 241,29 L211,107 Z
+            M137,115 L188,116 L117,162 Z"/>
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M57,195 Q52,203 59,211 L67,219 L74,200 L97,198 L125,124 Z
+            M79,209 L94,208 L78,258 L71,245 L57,253 Z
+            M56,224 L31,269 Q27,277 35,276 L76,273 L77,269 L68,260 L46,269 L60,229 Z"/>
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M272,155 L301,133 Q315,125 308,140 L275,196 Z
+            M119,279 L267,231 L271,254 Q272,262 266,263 Z"/>
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M131,288 L164,285 L147,310 C174,314 169,337 139,332 C113,328 111,310 120,303 Z
+            M203,282 L231,279 L243,298 C269,277 284,303 253,322 Q234,335 223,318 Z"/>
+    </group>
+</vector>

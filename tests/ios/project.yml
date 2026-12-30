@@ -1,0 +1,53 @@
+name: YiDingXing
+options:
+  developmentLanguage: zh-Hans
+targets:
+  YiDingXing:
+    type: application
+    platform: iOS
+    deploymentTarget: '17.0'
+    sources: [ios, index.html, Campus41.json]
+    settings:
+      PRODUCT_NAME: YiDingXing
+      ALWAYS_SEARCH_USER_PATHS: NO
+      SWIFT_VERSION: "5.0"
+      SDKROOT: iphoneos
+      SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+      LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+      PRODUCT_BUNDLE_IDENTIFIER: app.weber.ydx.preview
+      MARKETING_VERSION: '4.2'
+      CURRENT_PROJECT_VERSION: '42'
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_NSCameraUsageDescription: "用于拍摄你选择的试卷，确认后识别文字。"
+      INFOPLIST_KEY_NSLocalNetworkUsageDescription: "允许在同一局域网与选择的设备同步题库。"
+      INFOPLIST_KEY_CFBundleDisplayName: 医定行
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIUserInterfaceStyle: Light
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+      TARGETED_DEVICE_FAMILY: '1,2'
+  Smoke:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: '17.0'
+    sources: [Smoke]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.weber.ydx.preview.smoke
+      PRODUCT_NAME: Smoke
+      ALWAYS_SEARCH_USER_PATHS: NO
+      SDKROOT: iphoneos
+      TARGETED_DEVICE_FAMILY: 1
+      SWIFT_VERSION: "5.0"
+      GENERATE_INFOPLIST_FILE: YES
+      TEST_TARGET_NAME: YiDingXing
+    dependencies:
+      - target: YiDingXing
+schemes:
+  Check:
+    build:
+      targets:
+        YiDingXing: all
+        Smoke: [test]
+    test:
+      targets: [Smoke]

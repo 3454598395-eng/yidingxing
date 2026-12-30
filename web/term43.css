@@ -1,0 +1,69 @@
+/* Compact Monday-first overview and shared semester filters. */
+.campus42 .top43,.campus42 .scopes43{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.campus42 .top43{font-size:12px;color:var(--quiet42);padding:2px 4px;line-height:1.5;flex-wrap:wrap}
+.campus42 .foot43{border-top:1px solid var(--edge42);font-size:11px;min-height:28px}
+html[data-tone] body main.edition .campus42 .week42 .pickWeek43 select{font-size:15px;color:var(--ink);max-width:52%;width:auto;font-weight:670}
+.campus42 .pickWeek43{flex-wrap:wrap;margin:4px 0 6px}
+html[data-tone] body main.edition .campus42 .c42btn.link43{padding:3px;font-size:12px;min-height:33px;color:var(--hue42)}
+.campus42 .grid43{display:grid;grid-template-columns:clamp(32px,9vw,46px) repeat(var(--days),minmax(0,1fr));grid-auto-flow:row;column-gap:clamp(2px,.65vw,6px);row-gap:3px;align-items:stretch;text-align:center;font-variant-numeric:tabular-nums}
+html[data-tone] body main.edition .campus42 .grid43>small{align-self:center;font-size:11px}
+.campus42 .weekday43,.campus42 .bell43{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;text-align:center;color:var(--quiet42);padding:6px 0}
+.campus42 .weekday43{border-radius:12px}.campus42 .weekday43.today43{background:var(--tint42);color:var(--hue42)}
+html[data-tone] body main.edition .campus42 .grid43 .weekday43 b{font-size:16px;line-height:1.25}
+html[data-tone] body main.edition .campus42 .grid43 .bell43 b{font-size:12px;line-height:1.2}
+html[data-tone] body main.edition .campus42 .grid43 .bell43 small{font-size:10px;line-height:1.4}
+.campus42 .cell43{display:flex;flex-direction:column;gap:2px;min-width:0;min-height:34px;background:color-mix(in srgb,var(--quiet42) 5%,transparent);border-radius:8px}
+.campus42 .mini43 .cell43{min-height:57px}
+html[data-tone] body main.edition .campus42 .grid43 button.tile43{background:var(--wash41);background:color-mix(in srgb,var(--c42) 15%,var(--panel41));color:var(--ink);display:flex;flex-flow:column;align-items:stretch;justify-content:flex-start;flex:1;padding:6px 4px;gap:4px;max-width:100%;width:100%;overflow-wrap:anywhere;border-radius:8px;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--c42) 65%,transparent)}
+html[data-tone] body main.edition .campus42 .grid43 .tile43 b{font-size:clamp(11px,2.8vw,14px);line-height:1.34;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+html[data-tone] body main.edition .campus42 .grid43 .tile43 small{font-size:clamp(10px,2.5vw,12px);color:var(--ink);opacity:.72;line-height:1.32;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.campus42 .term43{margin:14px 0 8px}.campus42 .scopes43{margin-top:7px;background:var(--panel41);border-radius:18px;padding:4px;gap:2px}
+html[data-tone] body main.edition .campus42 .scopes43 .c42btn{font-size:13px;flex:1 1 0;padding:5px 1px;white-space:nowrap;min-height:45px;flex-direction:column;color:var(--quiet42);line-height:1.2;gap:1px}
+html[data-tone] body main.edition .campus42 .scopes43 button:nth-child(2){flex:1.35}
+html[data-tone] body main.edition .campus42 .scopes43 .c42btn.chosen{color:var(--hue42);background:var(--tint42)}
+html[data-tone] body main.edition .campus42 .scopes43 .c42btn small{font-weight:650;font-size:13px;color:inherit}
+html[data-tone] body main.edition .campus42 .c42btn.review43{font-size:13px;padding:4px 2px}
+.campus42 .reason43{padding:9px 14px;background:var(--panel41);border-radius:16px;margin:14px 0}
+.campus42 .reason43 strong{color:var(--ink);font-weight:600}.campus42 .reason43 small{padding:3px 0}
+.pick43{padding:13px 0;border-top:1px solid var(--line);margin-top:12px}.pick43 p,.pick43 small{font-size:13px;opacity:.8}
+@media(max-width:370px){
+html[data-tone] body main.edition .campus42 .week42.paper43{padding:10px 7px}
+html[data-tone] body main.edition .campus42 .grid43 button.tile43{padding:5px 2px}
+html[data-tone] body main.edition .campus42 .scopes43 button.c42btn{font-size:11px}
+}
+
+
+/* Exam cards retain focus, room and seat even in the quiet history list. */
+.campus42 .examCaption431{font-size:15px;font-weight:630;color:var(--hue42);margin:18px 3px 10px}
+.campus42 .archiveTitle431{font-size:13px;font-weight:560;color:var(--quiet42);margin:23px 3px 10px}
+html[data-tone] body main.edition .campus42 button.exam42 em{font-weight:600;border-radius:20px;padding:4px 10px;background:var(--tint42);color:var(--hue42)}
+html[data-tone] body main.edition .campus42 button.exam42.state-live em{color:var(--panel41);background:var(--hue42)}
+html[data-tone] body main.edition .campus42 button.exam42.state-verify em{background:var(--wash41);color:var(--warn42)}
+html[data-tone] body main.edition .campus42 button.exam42.archived431{
+  background:#e1e6e9;color:#4b5964;box-shadow:none;padding:13px 16px;margin:8px 0;border-radius:18px;
+  --history-muted:#52606b;--history-label:#d0d8dd}
+html[data-tone=dark] body main.edition .campus42 button.exam42.archived431{
+  background:#13161b;color:#aeb7c2;--history-muted:#9aa6b3;--history-label:#262c35}
+html[data-tone] body main.edition .campus42 button.exam42.archived431 em{background:var(--history-label);color:inherit;font-size:12px}
+html[data-tone] body main.edition .campus42 button.exam42.archived431 small{color:var(--history-muted);font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}
+html[data-tone] body main.edition .campus42 button.exam42.archived431 b{font-size:15px;font-weight:560}
+.campus42 .exam42.archived431 .head42{margin:0 0 3px}
+.campus42 .exam42 .head42 b{min-width:0;overflow-wrap:anywhere}
+.campus42 .exam42 .bigTime{font-size:clamp(22px,7.15vw,36px);letter-spacing:-.035em;overflow-wrap:anywhere}
+.campus42 .scopes43.withRemoved431{display:grid;grid-template-columns:3fr 5fr 4fr 3fr 2.5fr}
+.campus42 .courseCard431{border-radius:21px;overflow:hidden;background:var(--panel41);margin:12px 0}
+html[data-tone] body main.edition .campus42 .courseCard431 button.progress42{
+  background:transparent;box-shadow:none;margin:0;border-radius:0;padding:15px 16px 12px}
+.campus42 .courseActions431{border-top:1px solid var(--edge42);display:flex;gap:6px;justify-content:flex-end;align-items:center;margin:0 14px;padding:5px 0}
+html[data-tone] body main.edition .campus42 button.termAction431{border-radius:25px;padding:7px 12px;min-height:42px;font-size:13px;line-height:1.28;color:var(--quiet42)}
+html[data-tone] body main.edition .campus42 button.termAction431.add431{background:var(--tint42);color:var(--hue42)}
+html[data-tone] body main.edition .campus42 .courseActions431 button:only-child{margin-right:-4px}
+html[data-tone] body main.edition .campus42 button.termAction431:active{background:var(--wash41);color:var(--hue42)}
+html[data-tone] body main.edition .campus42 button.c42btn:is(.termAction431,.progress42,.exam42):focus-visible{outline:2px solid var(--hue42);outline-offset:-3px}
+@media(max-width:405px){
+ html[data-tone] body main.edition .campus42 .scopes43.withRemoved431 button.c42btn{font-size:clamp(11px,3.2vw,12px);white-space:normal;padding-inline:0}
+}
+@media(max-width:340px){
+ html[data-tone] body main.edition .campus42 button.termAction431{font-size:12px;padding-inline:9px}
+}
+

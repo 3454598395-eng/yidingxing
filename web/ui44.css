@@ -1,0 +1,210 @@
+/* Reading surfaces share a text hierarchy while user-selected paper tints and
+   category colors stay independent. No blur behind long reading content. */
+html[data-tone]{
+ --edge:0 1px 2px #191a2510;--s30-body:1rem;--s30-detail:.875rem;
+ --hint44:#575e6a;--shadow44:0 4px 12px -8px #1a243326;--ease44:cubic-bezier(.19,.76,.23,1);
+}
+html[data-tone=light][data-preset=mist]{--page:#f5f5f7;--ink:#20252e;--card:#fff}
+html[data-tone]:not([data-tone=dark]){--muted:var(--hint44)}
+html[data-tone=dark]{--hint44:#b6beca;--muted:var(--hint44)}
+html[data-tone=dark][data-preset=mist]{--page:#191b21;--card:#22262d;--ink:#f6f5f1}
+html[data-tone] body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,"Noto Sans CJK SC",sans-serif}
+html[data-tone] body :is(main.edition,#overlay) :is(button:not([disabled]),summary,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid currentColor;outline-offset:2px
+}
+html[data-tone] body :is(main.edition,#overlay) :is(button:not([disabled]),summary):active{opacity:.79}
+html[data-tone] body main.edition .home-head .nameplate,html[data-tone] body main.edition .dream-copy strong{
+ font-size:clamp(1.375rem,6vw,1.625rem);font-weight:670;line-height:1.22;letter-spacing:-.025em
+}
+html[data-tone] body main.edition .home-head{min-height:54px;gap:6px;align-items:center}
+html[data-tone] body main.edition .home-head :is(.v-row,.tools42){gap:0;padding:0 2px;box-shadow:var(--edge);background:var(--card);border-radius:24px}
+html[data-tone] body main.edition .home-head .tools42 button.c42btn{font-size:.875rem;padding-inline:11px;background:none;box-shadow:none}
+html[data-tone] body main.edition .home-head .tools42 button.c42btn+button{position:relative}
+html[data-tone] body main.edition .home-head .tools42 button.c42btn+button:before{position:absolute;content:"";left:0;height:17px;border-left:1px solid var(--line)}
+html[data-tone] body main.edition :is(header .round,.round,.home-head .v-row .round),html[data-tone] body #overlay header .round{
+ width:44px;height:44px;min-width:44px;min-height:44px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center
+}
+html[data-tone] body main.edition :is(.home-head button.link,.home-head .v-row .m34-import,.first-read,.deck-title,.calendar-link,.all40,.start-due,.ask41,.s-more,.tools42 button.c42btn,.campus42 .seg41 button,.campus42 button.c42btn:not(.login42),.chips42 button,.m34-prev),
+html[data-tone] body main.edition[data-area=资料] button.link,
+html[data-tone] body main.edition[data-area=复习] :is(button.link,.filters button),
+html[data-tone] body main.edition[data-area=整理中心] button.link,
+html[data-tone] body main.edition[data-area=导入] button.link,
+html[data-tone] body #overlay :is(.link,.wide,.soft,.primary,#chatBox41 .chbar41 button){min-height:44px;min-width:44px}
+html[data-tone] body main.edition .hero .deck-title{margin-block:-9px -10px}
+html[data-tone] body main.edition .home-head :is(button.link,.m34-import){font-size:.9rem;font-weight:590;letter-spacing:0}
+html[data-tone] main.edition :is(.v-item,.d-books button) b{font-size:1rem;line-height:1.43;font-weight:590}
+html[data-tone] main.edition :is(.v-item,.d-books button) small{font-size:.84375rem;line-height:1.48;color:var(--hint44)}
+html[data-tone] main.edition .v-list{box-shadow:var(--edge)}
+html[data-tone] body main.edition :is(.tools42,.campus42),html[data-tone] body #overlay .manager42{--quiet42:var(--hint44)}
+html[data-tone] body main.edition .campus42 .seg41 button{font-size:.9rem;line-height:1.26}
+html[data-tone] body main.edition .campus42 .seg41 button[aria-pressed=true]{font-weight:630}
+html[data-tone] body main.edition .campus42 .first42 p{font-size:.9375rem;line-height:1.65}
+html[data-tone] body main.edition .campus42 .first42 .login42{min-height:49px}
+html[data-tone] body main.edition .campus42 .syncrow{align-items:center;gap:8px}
+html[data-tone] body main.edition .campus42 button.renew44{display:inline-flex;align-items:center;gap:5px;
+ min-height:44px;line-height:1.4;text-align:left;font-size:.84rem;margin:0;padding:4px 0;color:var(--hue42);box-shadow:none;background:none!important}
+html[data-tone] body main.edition .campus42 .renew44 b{font-size:.8rem;font-weight:550;color:var(--quiet42)}
+html[data-tone] body main.edition .campus42 .renew44.warn b{color:var(--warn42)}
+html[data-tone] body main.edition .campus42 .syncrow:has(.renew44){justify-content:space-between;flex-wrap:wrap;margin:0 5px}
+html[data-tone] body #overlay .manager42 p{line-height:1.65;color:var(--hint44)}
+html[data-tone] body #overlay .manager42 .toggle42{min-height:54px;font-size:.95rem}
+html[data-tone] .manager42 .renewBox44{background:var(--page);border-radius:18px;padding:14px 14px 10px;margin-bottom:12px}
+.manager42 .renewBox44 strong{font-size:1.05rem}
+.manager42 .renewBox44 small{display:block;margin:5px 0;font-size:.875rem;color:var(--muted)}
+.manager42 .renewBox44 .wide{padding-inline:10px}
+html[data-tone] body main.edition .q-reader .sheet .opt{min-height:48px;line-height:1.47}
+html[data-tone] body main.edition .q-reader:not(.dense) .sheet .opt+.opt{margin-top:7px}
+html[data-tone] body main.edition .q-reader .sheet .opt[aria-pressed=true]:not(.correct,.mistake){box-shadow:inset 0 0 0 1.4px currentColor}
+html[data-tone] body main.edition .q-number .ask41{display:inline-flex;justify-content:center;align-items:center;gap:3px;padding-inline:6px;font-size:.875rem}
+html[data-tone] body main.edition .q-reader .q-title.long{line-height:1.6}
+html[data-tone] body #chatBox41 .chIntro41{font-size:.9375rem;padding:13px 9px}
+html[data-tone] body #chatBox41 .chIntro41 small{font-size:.8125rem;line-height:1.55}
+#chatBox41 .dm-thinking{width:78px;height:78px;margin:auto;display:block}
+html[data-tone] .dream-face{overflow:visible}
+html[data-tone] body main .dream-home .xh-badge{overflow:hidden}
+html[data-tone] body .dream-home .dream-copy small{letter-spacing:0;font-size:.8125rem}
+@media(max-width:374px){
+ html[data-tone] body main.edition .dream-home .dream-copy small{white-space:normal;max-width:6.5em;font-size:.75rem}
+ html[data-tone] body main.edition .home-head .v-row .m34-import{font-size:.8125rem;padding:0 7px 0 1px}
+ html[data-tone] body main.edition .home-head .v-row .m34-import:before{margin-right:1px}
+ html[data-tone] body main.edition .home-head .tools42 button.c42btn{padding-inline:7px}
+ html[data-tone] body main.edition .home-head .v-row:has(.m34-import){padding:0}
+ html[data-tone] body main.edition .home-head .dream-copy strong{font-size:1.25rem}
+ html[data-tone] body main.edition .campus42 .seg41 button{font-size:.83rem;padding-inline:1px}
+}
+@media(max-width:350px){
+ html[data-tone] body main.edition .home-head:has(.m34-import) .dream-copy small{max-width:5em}
+ html[data-tone] body main.edition .home-head:has(.m34-import) .dream-home{gap:4px}
+ html[data-tone] body main.edition .home-head:has(.m34-import){margin-inline:-5px}
+ html[data-tone] body main.edition .home-head .v-row .m34-import{padding-right:5px}
+ html[data-tone] body main.edition .home-head .dream-copy strong{font-size:1.17rem}
+}
+@media(max-height:690px) and (orientation:portrait){
+ html[data-tone] body main.edition.welcome .first-print{height:clamp(150px,32dvh,235px);margin-block:12px 18px}
+ html[data-tone] body #chatBox41 .chIntro41 .dm-thinking{height:44px;width:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=upper]{animation:dm-idle44 8.8s ease-in-out infinite}
+ html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=wing]{animation:dm-greet44 8.8s cubic-bezier(.37,0,.36,1) infinite}
+ html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=corner]{animation:dm-paper 8.8s .16s ease-in-out infinite}
+ html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=face]{animation:dm-look44 8.8s ease-in-out infinite}
+ html:not([data-still=true]):not(.xh-present) .dream-face [data-dm=blush]{animation:dm-glow44 8.8s ease-in-out infinite}
+
+ html:not([data-still=true]) body main .dream-home .xh-badge:active .dream-face{transform:translateY(2px) scale(.97)}
+ html:not([data-still=true]) body main.edition :is(.v-item,.quick-action,.m34-import,.g-home,.f44-home,.f44-result,.opt,.round,.ask41){
+  transition:background-color .18s var(--ease44),opacity .18s var(--ease44),scale .21s var(--ease44)
+ }
+ html:not([data-still=true]) body main.edition :is(.v-item,.quick-action,.m34-import,.g-home,.f44-home,.f44-result,.opt,.round,.ask41):active{scale:.986}
+}
+@keyframes dm-idle44{
+ 0%,31%,65%,100%{transform:none}
+ 6%{transform:translate(0,3px) rotate(2.5deg)}
+ 14%{transform:translate(0,-5px) rotate(-5deg)}
+ 21%{transform:translate(1px,1.5px) rotate(1deg)}
+ 48%,83%{transform:translate(0,-3px) rotate(-1.5deg)}
+}
+@keyframes dm-greet44{
+ 0%,7%,27%,100%{transform:none}
+ 12%{transform:rotate(-22deg)}
+ 16%{transform:rotate(8deg)}
+ 20%{transform:rotate(-14deg)}
+}
+@keyframes dm-look44{0%,8%,33%,66%,100%{transform:none}14%,21%{transform:translate(4px,-2px)}76%,83%{transform:translate(-3px,3px)}}
+@keyframes dm-glow44{0%,8%,28%,100%{opacity:0}14%,22%{opacity:.76}}
+@media(prefers-reduced-transparency:reduce){
+ html[data-tone] body #overlay{backdrop-filter:none;-webkit-backdrop-filter:none;background:#12122180}
+ html[data-tone] body nav.dock-bar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--card)!important}
+}
+@media(prefers-contrast:more){
+ html[data-tone]:not([data-tone=dark]){--hint44:#353a43}
+ html[data-tone=dark]{--hint44:#e1e5ed}
+ html[data-tone] body main .v-list{outline:1px solid var(--muted)}
+}
+
+
+/* Keep the two leading edges aligned on a wide display. */
+@media(min-width:900px){
+ html[data-tone] body main.home .home-layout{align-items:start;gap:5%;padding-top:16px}
+ html[data-tone] body main.home .home-layout>.side{padding-top:0}
+ html[data-tone] body main.home .home-layout>.reading-now{position:sticky;top:calc(20px + env(safe-area-inset-top));margin-top:0}
+}
+@media(min-width:900px) and (max-height:620px){
+ html[data-tone] body main.home .home-layout>.reading-now{position:static}
+}
+@media(max-width:410px){
+ .home-head:has(.m34-import) .night44{display:none}
+}
+@media(max-width:366px){
+ body main .night44{display:none}
+}
+html[data-tone] body #campus42.campus42 .seg41>button,
+html[data-tone] body main.edition :is(.d-filters,.s-tabs,.confidence) button{min-width:44px;min-height:44px}
+html[data-tone] body main.edition .confidence-wrap summary{min-height:44px;display:flex;align-items:center;justify-content:end}
+html[data-tone] body #campus42.campus42 .seg41>button{font-size:clamp(.8125rem,3.8vw,.9375rem)}
+html[data-tone] body main.edition :is(.d-filters,.s-tabs) button{font-size:.9rem}
+html[data-tone] body .f44-friend [data-dm=happy]{opacity:1}
+html[data-tone] body .f44-friend [data-dm=eyes]{display:none}
+html[data-tone] body .f44-friend [data-dm=blush]{opacity:.53}
+html[data-tone] body .manager42 .toggle42{cursor:pointer;gap:8px}
+html[data-tone] body .manager42 .toggle42 input[type=checkbox]{
+ appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;box-sizing:border-box;
+ border:none!important;background:#858b91!important;width:49px;min-width:49px;height:30px;min-height:30px;
+ border-radius:20px;padding:3px;flex:none;cursor:pointer;transition:background-color .21s
+}
+html[data-tone] body .manager42 .toggle42 input:before{content:"";display:block;background:white;height:24px;width:24px;border-radius:50%;box-shadow:0 1px 3px #1a263745}
+html[data-tone] body .manager42 .toggle42 input[type=checkbox]:checked{background:#217c65!important}
+html[data-tone] body .manager42 .toggle42 input:checked:before{transform:translateX(19px)}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]) body .manager42 .toggle42 input:before{transition:transform .27s cubic-bezier(.18,.82,.34,1.12)}
+}
+@media(forced-colors:active){
+ html[data-tone] body .manager42 .toggle42 input[type=checkbox]{appearance:auto}
+ html[data-tone] body .manager42 .toggle42 input:before{content:none}
+}
+
+/* Keep tap areas independent of the short-screen typography. */
+html[data-tone] body main.edition .q-number button.q-counter,
+html[data-tone] body main.edition .profile>.xh-badge{min-width:44px;min-height:44px}
+html[data-tone] body main.edition .today-plan button.all40{
+ align-items:center;border-radius:0;padding:0;margin-block:12px -8px
+}
+
+/* Small, finite feedback for Xiao Meng. Once the greeting lands, the
+   character rests until the next page, keeping study time quiet. */
+html[data-tone] body main.edition button.revisit45{
+ --forestInk:#19614f;--forestWash:#e5f1eb;
+ background:var(--forestWash)!important;color:var(--forestInk)!important;
+ padding:11px 18px 11px 10px;
+}
+html[data-tone=dark] body main.edition button.revisit45{--forestInk:#a2debc;--forestWash:#243c35}
+html[data-tone] body main.edition .revisit45 .f44-friend{width:62px;height:62px;flex-shrink:0}
+html[data-tone] body main.edition .revisit45 small{font-size:.875rem;line-height:1.45}
+html[data-tone] body main[inert] .dream-face [data-dm]{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-still=true]):not(.xh-present) .dream-face [data-dm]{animation-iteration-count:1}
+ html:not([data-still=true]):not(.xh-present) .dream-home .dream-face [data-dm=eyes]{animation-iteration-count:2}
+ html:not([data-still=true]):not(.xh-present) .corrected45 .dream-face [data-dm=upper]{
+  animation:dm-cheer45 .93s var(--ease44) .14s both;transform-origin:184px 255px
+ }
+ html:not([data-still=true]):not(.xh-present) .corrected45 .dream-face [data-dm=wing]{
+  animation:dm-hug45 1.04s var(--ease44) .11s both;transform-origin:244px 196px
+ }
+}
+@keyframes dm-cheer45{
+ 0%,100%{transform:none}
+ 18%{transform:translateY(4px) scale(1.02,.96)}
+ 43%{transform:translateY(-13px) rotate(-6deg)}
+ 63%{transform:translateY(1px) rotate(2deg)}
+ 80%{transform:rotate(-1deg)}
+}
+@keyframes dm-hug45{
+ 0%,100%{transform:none}
+ 35%{transform:rotate(-32deg)}
+ 58%{transform:rotate(4deg)}
+ 78%{transform:rotate(-11deg)}
+}
+html[data-tone] body main.edition .day-idle .plan-copy{align-items:center}
+html[data-tone] body main.edition .day-idle p{margin-bottom:0}
+html[data-tone] body main.edition .today-plan .all40{gap:6px;text-align:left;line-height:1.4}
+html[data-tone] body main.edition .today-plan .all40 span{flex:none}
+

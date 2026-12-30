@@ -1,0 +1,46 @@
+/* Conversation tools, separate from the scrollable transcript. */
+#history48 .chbar41,.chActions48{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#history48 .chbar41 button,#chatBox41 .chActions48 button,#chatBox41 .chbar41 button{min-height:44px;white-space:nowrap}
+#history48 small,#chatBox41 .scope48{font-size:13px;line-height:1.55;color:var(--muted)}
+#history48 input{margin:14px 0 8px}
+.historyRows48>div:not([hidden]){display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--wash41)}
+html[data-tone] #overlay button.historyJump48{background:none!important;text-align:left;min-width:0;flex:1;box-shadow:none;color:var(--ink)!important;padding:10px 2px;border:0}
+.historyJump48 strong{font-weight:590;font-size:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.historyJump48 small{display:block;margin-top:5px}
+#history48 .round{flex-shrink:0}
+#chatBox41 details.scope48{background:none;border:0;padding:0;margin:0}
+#chatBox41 .scope48 summary{font-size:12px;cursor:pointer;line-height:1.5;font-weight:500;padding:6px 0}
+#chatBox41 .scope48 label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+#chatBox41 .scope48 input{width:19px;height:19px;accent-color:var(--pine41)}
+#chatBox41 .scope48 button{display:block;text-align:left;min-height:44px;font-size:14px}
+#chatBox41 .topic48{margin:2px auto;color:var(--muted);font-size:12px;display:flex;gap:10px;align-items:center}
+#chatBox41 .topic48:before,#chatBox41 .topic48:after{content:"";height:1px;width:54px;background:currentColor;opacity:.24}
+#chatBox41 .chmsg41{flex-shrink:0}
+#chatBox41:has(.assistant) #ask41{max-height:min(22dvh,180px)}
+@media(max-width:360px){#chatBox41 .chbar41{flex-wrap:wrap}#chatBox41 .chActions48{margin-left:auto}}
+
+.wallet48{margin:10px 0 22px;padding-bottom:16px;border-bottom:1px solid var(--wash41);color:var(--ink);font-variant-numeric:tabular-nums}
+.useHead48,.balanceValue48{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:space-between}
+.useHead48{min-height:44px;font-size:15px}
+html[data-tone] body #provider .wallet48 .useHead48 button.link{margin:0;min-height:44px;font-size:14px;display:inline-flex;align-items:center;gap:2px;padding:0 0 0 6px}
+.useHead48 i{width:44px}
+.balanceValue48{padding-bottom:8px}
+.balanceValue48 b{font-size:clamp(22px,6vw,32px);letter-spacing:-.03em;overflow-wrap:anywhere;line-height:1.24}
+.balanceValue48 span,#provider .wallet48 small,.cost48 small{color:var(--muted);font-size:12px;line-height:1.6}
+#provider .wallet48 small{display:block;margin:4px 0 0}
+#usage48{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:17px;background:var(--wash41);padding:10px 0;margin-bottom:8px}
+html[data-tone] body #provider #usage48 button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:3px;margin:0;gap:4px;border:0;border-radius:0;background:transparent!important;box-shadow:none;color:var(--muted)!important;font-size:12px;font-weight:500;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:normal;min-width:0}
+html[data-tone] body #provider #usage48 button+button{border-inline-start:1px solid color-mix(in srgb,var(--muted) 20%,transparent)}
+#usage48 b{font-size:clamp(15px,4.1vw,21px);color:var(--ink);font-weight:650}
+#usage48 span:last-child{color:var(--pine41)}
+#overlay .cost48 .useHead48{font-size:14px}
+#overlay .cost48 .useHead48 b{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+#overlay .cost48 .useHead48 button{flex:none}
+#overlay .cost48 h2{font-size:25px;letter-spacing:-.02em;margin:15px 0 0}
+#overlay .cost48 p{font-size:15px;margin:4px 0 16px}
+#overlay .cost48 h3{margin-top:20px}
+#overlay .cost48 .am-grid{margin-bottom:12px}
+#overlay .cost48 details summary{font-size:14px;min-height:36px;cursor:pointer}
+#overlay .cost48 .v-item small{white-space:normal;overflow:visible}
+@media(max-width:375px){#provider #usage48{margin-inline:-9px}#provider #usage48 span{font-size:11px}}
+

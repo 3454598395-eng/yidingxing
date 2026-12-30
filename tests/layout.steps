@@ -1,0 +1,73 @@
+Opening.close(),void 0
+// Rendering test only. In-memory store replaces unavailable IndexedDB in the embedded macOS WebView.
+window.mem=null, db={transaction:()=>({objectStore:()=>({put:data=>{window.mem=JSON.stringify(data)}})})},clearTimeout(timer),$('msg').textContent=''
+window.el=s=>document.querySelector(s),window.tap=s=>{let x=el(s);if(!x)throw Error(s);x.click()},window.assert=(ok,why)=>{if(!ok)throw Error(why)},window.settle=()=>document.getAnimations().forEach(a=>a.finish()),void 0
+window.fits=()=>{settle();assert(document.documentElement.scrollWidth<=innerWidth+1,'横向溢出 '+page);let v=el('.q-reader');if(v){assert(v.scrollWidth<=v.clientWidth+1,'题目溢出');let f=el('.q-move button').getBoundingClientRect();assert(f.bottom<=innerHeight+1&&f.top>=v.getBoundingClientRect().bottom-1&&f.height>=40,'操作栏遮挡');}},void 0
+window.measure=()=>{fits();let r=el('.q-reader'),box=r.getBoundingClientRect(),l=el('.opt:last-child').getBoundingClientRect(),fb=el('.q-move button').getBoundingClientRect();return JSON.stringify({width:innerWidth,height:innerHeight,n:idx+1,chars:session.rows[idx].stem.length,scroll:Math.max(0,Math.ceil(l.bottom-box.bottom)),button:Math.round(fb.bottom),windowScroll:scrollY})},void 0
+window.answer=(seq,expect=true)=>{let r=el('.q-reader');r.scrollTop=r.scrollHeight;let y=r.scrollTop;for(let c of seq){let sel='.opt:nth-child('+(C.ABC.indexOf(c)+1)+')';tap(sel);assert(el(sel).classList.contains('picked'),'未选中');assert(Math.abs(y-r.scrollTop)<1,'点选时跳动')}tap('.q-move button');fits();let fb=el('.q-feedback');assert(session.res[idx].done&&session.res[idx].ok===expect&&fb.innerText.includes(session.rows[idx].exp),'判分或解析不符');assert(fb.getBoundingClientRect().top>=el('.q-reader').getBoundingClientRect().top-1&&fb.getBoundingClientRect().top<el('.q-reader').getBoundingClientRect().bottom,'解析被遮挡')},void 0
+fits()
+@01-启动
+tap('.start-screen .soft'),fits()
+tap('.hero .primary'),tap('.opt:nth-child(2)'),fits()
+@02-短题
+tap('.q-move button'),fits(),assert(session.res[0].ok===false,'错题')
+@03-错题反馈
+tap('[aria-label="收藏"]'),tap('[aria-label="更多操作"]'),tap('.more-list button[onclick="notes()"]'),$('note').value='病例阅读笔记',$('note').dispatchEvent(new Event('input')),tap('#overlay .primary'),assert(Q[0].star&&Q[0].note==='病例阅读笔记','笔记收藏')
+tap('.q-head .round'),tap('.ai-entry'),fits()
+@26-AI整理中心
+Lab.review(),fits()
+fits(),assert(el('nav').getBoundingClientRect().height===0&&el('.ai-actions').getBoundingClientRect().bottom<=innerHeight+1,'核对按钮遮挡')
+@04-AI核对
+AIReview.skip(),acceptDraft(Q[2],JSON.stringify({answer:'B',explanation:'每小时为 60 分钟。'})),assert(!Q[2].ans,'草稿不得改写原题'),tap('.ai-actions .primary'),assert(Q[2].ans==='B'&&Q[2].original.ans==='','采纳草稿')
+render('复习'),fits()
+@05-复习
+render('导入'),fits()
+@06-导入
+pending=C.dedupe(Documents.parseJSON(fixture)),add(fixture.name),assert(Q.length===4,'病例导入'),tap('.hero .primary')
+measure()
+tap('.opt:nth-child(3)'),fits()
+@07-病例一
+answer('C')
+@08-正确反馈
+state=JSON.parse(mem),render('首页'),tap('.hero .primary'),assert(idx===1&&session.res[0].done&&session.res[0].ok&&session.res[0].v==='C'&&state.log.length===2,'重启恢复本轮已交题')
+measure()
+@09-病例二
+answer('D')
+tap('.q-move button'),measure()
+tap('.opt:nth-child(1)'),tap('.opt:nth-child(3)'),fits()
+@10-病例多选
+tap('.opt:nth-child(3)'),tap('.opt:nth-child(1)'),answer('CA')
+tap('.q-move button'),measure()
+@11-最长题
+if(el('.v-split')){assert(el('.v-source')&&el('.v-toggle'),'双区布局');tap('.v-toggle');settle()}
+window.ry=el('.q-reader'),window.scrollMax=ry.scrollHeight-ry.clientHeight,assert(scrollMax<17||!el('.jump-label').hidden,'长题快捷入口'),scrollMax>16&&tap('.jump-label')
+~0.56
+assert(scrollMax<=16||ry.scrollTop>0,'看选项失效'),readingLink(),assert(scrollMax<=16||el('.jump-label').textContent==='回题干','回题干入口')
+tap('.opt:nth-child(2)'),fits()
+@12-看选项
+scrollMax>16&&tap('.jump-label')
+~0.55
+assert(ry.scrollTop<=1,'回到开头'),tap('[aria-label="更多操作"]'),tap('.read-size button:last-child'),fits(),assert(ry.classList.contains('large'),'大字')
+tap('[aria-label="更多操作"]'),tap('.read-size button:first-child'),fits(),assert(ry.classList.contains('compact'),'紧凑')
+tap('[aria-label="更多操作"]'),tap('.read-size button:nth-child(2)'),fits()
+tap('.q-counter'),tap('.cards button:nth-child(2)'),assert(idx===1&&session.res[1].done,'答题卡'),tap('.q-counter'),tap('.cards button:last-child'),assert(idx===3&&session.res[3].v==='B','跳题保留选择')
+answer('B')
+@13-长题解析
+tap('.q-move button'),fits(),assert(page==='结果'&&session.res.filter(x=>x.done&&x.ok).length===4&&!b.round&&state.log.length===5&&state.log.slice(1).every(x=>x.ok),'结果汇总')
+@14-统计结果
+tap('header button'),fits()
+@15-首页
+render('题库'),fits()
+@16-题库
+render('我的'),fits()
+@17-学习记录
+render('设置'),fits(),assert(JSON.parse(backupText()).log.length===5,'备份')
+@18-设置
+start('考试'),fits(),tap('.opt'),tap('.q-move button'),tap('.opt:nth-child(2)'),assert(state.exam.answers[1]==='B','考试暂存')
+window.oldEnd=session.end,state=JSON.parse(mem),resumeExam(),fits(),assert(session.end===oldEnd&&idx===1&&session.res[1].v==='B','续考')
+session.end=1,clock(),assert(page==='结果'&&!state.exam&&state.log.length===9,'超时交卷')
+pending={rows:['题甲','题乙','题丙','题丁','题戊'].map((stem,i)=>C.make({stem,opts:['1','2'],ans:i===3?'A':''},i))},add('缺项'),render('AI 核对'),$('aiBatch').click(),window.batch=JSON.parse($('task').value.split('\n').pop()),assert(batch.length===5,'批量')
+window.mock=(i,uncertain=false)=>({id:batch[i].id,answer:'B',explanation:'补充解析'+i,uncertain}),$('reply').value=JSON.stringify([mock(1),mock(0),mock(2,true),mock(3),mock(4),mock(4)]),AIReview.paste(),assert(!Q[0].ans&&!Q[1].ans&&Q[3].ans==='A'&&Q.map(x=>!!drafts[x.id]).join()==='true,true,false,false,false','过滤不确定、冲突、重复')
+applyDraft(),assert(Q[0].exp==='补充解析0'&&!Q[1].ans&&$('exp').value==='补充解析1','逐题采纳'),applyDraft(),assert(Q[1].exp==='补充解析1','采纳第二题')
+'PASS '+innerWidth+' × '+innerHeight+' · 4 道病例及练习、答题卡、三档字号、收藏笔记、统计、备份、考试、模拟 AI 草稿'
+

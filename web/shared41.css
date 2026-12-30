@@ -1,0 +1,94 @@
+/* The label and the glyph share dock.js's spring. Don't animate transform
+   or opacity again in CSS, including while a page is being swapped. */
+html[data-tone] body nav.dock-bar{width:min(500px,calc(100vw - 18px));max-width:calc(100% - 12px);touch-action:pan-y pinch-zoom}
+html[data-tone] body .dock-bar[data-style] button.d-hit>span{font-size:12.5px;letter-spacing:0;line-height:1.15;transition:none!important;animation:none!important}
+html[data-tone] body .dock-bar.stack41[data-style] button.d-hit>span,html[data-tone] body .key-dock :is(.key-face,.ribbon) b{font-size:11.5px;line-height:1.1;white-space:nowrap;font-weight:600}
+html[data-tone] body .dock-bar.small41.stack41[data-style] button.d-hit>span,html[data-tone] body .key-dock.small41 :is(.key-face,.ribbon) b{font-size:11px}
+html[data-tone] body .key-dock.small41 .ribbon{gap:4px;padding-top:8px}
+[data-slot="6"] .ribbon{--tag:#94dada}[data-slot="7"] .ribbon{--tag:#fabd98}
+html[data-tone]{--panel41:#fff;--wash41:#edf1f4;--pine41:#117365;--sea41:#3a578f;--shadow41:0 2px 6px #17214210;--mist41:#e2f2eb}
+html[data-tone=paper]{--panel41:#fffdf9;--wash41:#f1ebe4}
+html[data-tone=dark]{--panel41:#202329;--wash41:#31353d;--pine41:#85dabe;--sea41:#aac8ff;--shadow41:0 2px 6px #0002;--mist41:#1e3732}
+html[data-tone] body .tone41{padding:16px;border-radius:20px;background:var(--panel41);color:var(--ink);margin:10px 0 16px;font-size:16px}
+html[data-tone] body .tone41 small{font-size:12px;color:var(--muted);display:block}
+.seg41{display:flex;align-items:stretch;gap:2px;padding:3px;background:var(--wash41);border-radius:14px;margin:12px 0 8px}
+html[data-tone] body :is(main.edition,#overlay) .seg41>button{background:transparent!important;color:var(--muted)!important;box-shadow:none!important;flex:1;min-width:0;white-space:nowrap;min-height:36px;padding:6px 1px;border:0;font:inherit;font-size:14px;line-height:1.25;border-radius:11px;margin:0}
+html[data-tone] body :is(main.edition,#overlay) .seg41>button[aria-pressed=true]{background:var(--panel41)!important;color:var(--ink)!important;box-shadow:var(--shadow41)!important;font-weight:620}
+.theme-row41{display:contents}
+html[data-tone=dark] body :is(main.edition,#overlay) :is(input,textarea,select){color-scheme:dark}
+@media(prefers-reduced-motion:reduce){.seg41 button{transition:none!important}}
+html[data-tone] body main.edition .q-number .ask41{margin-left:auto;display:inline-flex;align-items:center;gap:3px;padding:5px 7px;min-height:32px;background:transparent;color:var(--sea41);font-size:13px;white-space:nowrap;box-shadow:none}
+#overlay section:has(#chatBox41){display:flex;flex-direction:column;overflow:auto;max-height:min(94dvh,880px)}
+#chatBox41{display:flex;flex-direction:column;gap:9px;min-height:min(51dvh,420px);flex:auto}
+#thread41{flex:auto;height:clamp(140px,37dvh,440px);min-height:100px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:16px;padding:12px 2px;user-select:text;-webkit-user-select:text}
+#chatBox41 .chbar41{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#chatBox41 .chbar41 button{display:inline-flex;align-items:center;gap:4px;min-height:36px;margin:0;font-size:14px}
+#chatBox41 .chbar41 .chsend41{background:var(--pine41)!important;color:var(--panel41)!important;border:0;padding:10px 24px;border-radius:24px;font-weight:630}
+#chatBox41 small{font-size:12px;line-height:1.5;color:var(--muted);display:block}
+#chatBox41 .chIntro41{margin:auto;text-align:center;line-height:1.6;font-size:14px;color:var(--muted);padding:15px}
+.chIntro41 strong{display:block;color:var(--ink);font-size:19px;margin:4px}
+#chatBox41 .chIntro41 small{margin-top:10px}
+.chmsg41{font-size:15px;color:var(--ink);line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;padding:0 4px}
+.chmsg41 b{display:block;font-size:12px;color:var(--pine41);padding-bottom:4px}
+.chmsg41.user{background:var(--mist41);align-self:flex-end;max-width:92%;padding:12px 16px;border-radius:20px 20px 5px 20px}
+#chatBox41 textarea,#chatBox41 input{margin:0;padding:12px;background:var(--wash41);color:var(--ink);border:0;font-size:16px;border-radius:16px;line-height:1.48;max-height:26dvh}
+#chatBox41 #chPhoto41[hidden]{display:none}
+#chatBox41 .chkey41{font-size:13px;color:var(--muted)}
+#chatBox41 #chInfo41{color:var(--pine41);min-height:18px}
+@media(max-width:369px){html[data-tone] body main.edition .q-number .ask41{font-size:12px;padding-inline:3px}.ask41 svg{display:none}}
+/* Campus pages share a supporting palette with the main app, separate from
+   the colors in the system-controlled school login windows. */
+.campus41{--cp:var(--pine41);--leaf:var(--mist41);margin:0 auto;max-width:860px;color:var(--ink);line-height:1.5}
+.campus41.cx{--cp:var(--sea41);--leaf:color-mix(in srgb,var(--cp) 13%,var(--panel41))}
+html[data-tone] body main.edition .campus41 .cpHero{display:flex;align-items:center;justify-content:space-between;position:relative;padding:18px 22px;overflow:hidden;border-radius:26px;background:linear-gradient(115deg,var(--leaf),color-mix(in srgb,var(--leaf) 42%,var(--panel41)));box-shadow:none;border:none;isolation:isolate;margin-bottom:16px}
+.cpHero svg{position:absolute;right:2%;max-width:44%;height:112%;color:var(--cp);opacity:.65;z-index:-1}
+html[data-tone] body .cpHero :is(small,span){color:var(--cp);font-size:13px;letter-spacing:.2px}
+html[data-tone] body .cpHero h2{color:var(--ink);font-size:clamp(21px,5vw,26px);letter-spacing:.2px;line-height:1.32;margin:5px 0}
+html[data-tone] body main.edition .campus41 :is(.cpGuide,.cpHelp){background:var(--panel41);border-radius:21px;padding:16px 18px;margin:14px 0}
+html[data-tone] body main.edition .campus41 .cpHelp{background:none;padding-inline:6px}
+html[data-tone] body .campus41 p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.cpHelp b{color:var(--ink);font-size:16px;display:block;margin-bottom:6px}
+.cpActs{display:grid;gap:10px;grid-template-columns:1.25fr 1fr;margin-top:14px}
+html[data-tone] body main.edition .cpActs button{border-radius:15px;box-shadow:none!important;border:none;font-size:15px;min-height:44px;padding:9px 4px;background:var(--wash41)!important;color:var(--ink)!important;font-weight:600}
+html[data-tone] body main.edition .cpActs .cpGo{background:var(--cp)!important;color:var(--panel41)!important}
+html[data-tone] body .campus41 small,.cpStamp{color:var(--muted);font-size:12px;line-height:1.55;display:block}
+.cpStamp{margin:18px 3px 6px}
+.cpFoot{margin:22px auto;text-align:center}
+.cpStats{display:flex;align-items:center;justify-content:space-around;gap:8px;padding:18px 4px;background:var(--panel41);border-radius:19px;margin:10px 0}
+.cpStats span{font-size:12px;color:var(--muted);text-align:center}
+.cpStats b{display:block;font:650 22px/1.3 system-ui;color:var(--cp);font-variant-numeric:tabular-nums}
+.cpFilters{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+html[data-tone] body main.edition .cpFilters button{font-size:13px;background:transparent!important;color:var(--muted)!important;box-shadow:none;border:none;border-radius:14px;min-height:38px;padding:7px 9px}
+html[data-tone] body main.edition .cpFilters button[aria-pressed=true]{color:var(--cp)!important;background:var(--leaf)!important;font-weight:600}
+html[data-tone] body .campus41 #cpSearch41,#overlay #cpRaw41{border:0;border-radius:14px;font-size:16px;color:var(--ink);background:var(--wash41);padding:11px;margin:10px 0;width:100%}
+.cpList{background:var(--panel41);border-radius:20px;padding:0 16px;overflow-wrap:anywhere}
+html[data-tone] body .cpList article{margin:0;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:14px 0;box-shadow:none;border:0;border-radius:0;color:var(--ink);background:none;font-size:15px}
+html[data-tone] body .cpList article+article{border-top:1px solid var(--line)}
+html[data-tone] body .cpList article span{color:var(--cp);font-size:14px;max-width:36%;flex-shrink:0;font-weight:600;text-align:right}
+html[data-tone] body .cpList article small{margin-top:4px;font-size:13px}
+.cpPreview{max-height:42dvh;overflow:auto;margin-block:10px 16px;overscroll-behavior:contain;background:var(--wash41)}
+.cpManage>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;border-top:1px solid var(--line);padding:12px 0}
+.cpManage button{grid-row:1/3;grid-column:2}
+.cpManage small{grid-column:1}
+.cpUrl{display:block;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;padding:12px 0;color:var(--sea41)}
+@media(min-width:760px){html[data-tone] body main.edition .campus41 .cpHero{padding:24px 28px}.cpHero svg{right:6%}}
+@media(max-width:330px){html[data-tone] body nav.dock-bar{width:calc(100vw - 8px);max-width:calc(100% - 6px)}}
+html[data-tone=dark] body main.edition .today-plan button.all40{background:transparent!important;color:var(--muted)!important;box-shadow:none!important;border-top-color:var(--line)!important}
+html[data-tone=dark] body main.edition .today-plan button.all40 span{color:var(--sea41)!important}
+#chatBox41.question41 #thread41:has(.chIntro41){height:auto;min-height:106px;flex:0 1 auto}
+#chatBox41.question41 #ask41{min-height:min(29dvh,240px);max-height:38dvh}
+#chatBox41.question41:has(.assistant) #ask41{min-height:54px}
+#chatBox41 .chModes41{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+html[data-tone] body #overlay #chatBox41 .chModes41 button{font-size:13px;color:var(--pine41)!important;background:var(--mist41)!important;padding:8px 12px;border-radius:22px;border:none}
+html[data-tone] body #overlay #chatBox41 :is(#ask41,#chatKey41){color:var(--ink)!important;background-color:var(--wash41)!important;border:1px solid transparent!important}
+html[data-tone] body #overlay #chatBox41 :is(#ask41,#chatKey41):focus{border-color:var(--pine41)!important}
+@media(max-height:550px){#chatBox41 .chIntro41{padding:6px}#chatBox41 .chIntro41 small{display:none}#chatBox41.question41 #ask41{min-height:110px}}
+html[data-tone] body main.edition .campus41.saved41 .cpHero{padding:14px 18px}
+.campus41.saved41 .cpHero span{display:none}
+html[data-tone] body main.edition .campus41.saved41 .cpGuide{background:none;padding:0;margin-bottom:10px}
+.campus41.saved41 .cpActs{margin:0}
+.campus41.saved41 .cpStamp{margin:10px 3px 4px}
+.campus41 .cpList .cpMore{display:block;width:100%;background:none;border:0;color:var(--cp);min-height:46px}
+html[data-tone] body main.edition .cpFilters.cpDays41{display:flex;gap:2px;justify-content:space-between;margin:10px 0 0}
+html[data-tone] body main.edition .cpFilters.cpDays41 button{flex:1;padding:4px;line-height:1;min-width:24px}
+html[data-tone] body main.edition .cpFilters.cpDays41 button:first-child{flex:1.6;white-space:nowrap}

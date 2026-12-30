@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.gz binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.epub binary
+*.sh text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+# Preserve upstream files byte-for-byte, including their line endings.
+third_party/** -text linguist-vendored
